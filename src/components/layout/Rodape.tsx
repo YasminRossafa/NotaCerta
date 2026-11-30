@@ -3,7 +3,7 @@ import { AvisoFundadorRodape } from "@/components/freemium/AvisoFundadorRodape";
 import { Logo } from "@/components/layout/Logo";
 import { AvisoModoDemonstracao, AvisoNotaEstimada } from "@/components/ui/Aviso";
 import { nomeProvider } from "@/lib/ai/provider";
-import { NAV_LINKS, SITE } from "@/lib/site";
+import { APOSTILA_METODO_URL, CREDITO_METODO, NAV_LINKS, SITE } from "@/lib/site";
 
 // Constante para manter o rodapé estático sob Cache Components (sem Date no render).
 const ANO_ATUAL = 2026;
@@ -57,14 +57,24 @@ export function Rodape() {
                 Contato
               </a>
             </li>
+            <li>
+              <a
+                href={APOSTILA_METODO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="focus-visible:ring-azul inline-flex min-h-[32px] items-center text-white/70 transition-colors hover:text-white focus-visible:rounded focus-visible:ring-2 focus-visible:outline-none"
+              >
+                Apostila de referência do método
+              </a>
+            </li>
           </ul>
         </div>
       </div>
       <div className="border-t border-white/10">
-        <p className="mx-auto w-full max-w-[1120px] px-5 py-4 text-xs text-white/60">
-          © {ANO_ATUAL} NotaCerta. Método de correção baseado na apostila do CEC (Cursinho Educação
-          e Cidadania), UFSCar Sorocaba.
-        </p>
+        <div className="mx-auto w-full max-w-[1120px] px-5 py-4 text-xs text-white/60">
+          <p>{CREDITO_METODO}</p>
+          <p className="mt-1">© {ANO_ATUAL} NotaCerta.</p>
+        </div>
       </div>
     </footer>
   );

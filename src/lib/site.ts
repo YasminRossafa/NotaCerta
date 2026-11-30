@@ -14,3 +14,11 @@ export const NAV_LINKS = [
   { href: "/evolucao", rotulo: "Minha evolução" },
   { href: "/precos", rotulo: "Planos" },
 ] as const;
+
+/** Apostila de referência do método, linkada no rodapé. */
+export const APOSTILA_METODO_URL =
+  "https://drive.google.com/file/d/1KAmbWwU8j3-BoKMVoOaLfbcirTEr_m6Q/view?usp=sharing";
+
+/** Crédito do método no rodapé — texto definido pela autora, não adicionar outras afirmações. */
+export const CREDITO_METODO =
+  "Método baseado na apostila de redação do CEC, escrita pelas professoras e utilizada há anos no cursinho. Método criado por Yasmin.";
