@@ -26,6 +26,11 @@ export function CabecalhoResumo({
           <div className="min-w-0">
             <p className="text-slate text-xs font-semibold tracking-wide uppercase">Tema</p>
             <p className="text-navy truncate text-base font-semibold sm:text-lg">{correcao.tema}</p>
+            {correcao.temaDetectado && (
+              <p className="text-slate text-xs font-medium">
+                Tema identificado automaticamente: {correcao.tema}
+              </p>
+            )}
             {!correcao.completa && (
               <p className="text-xs font-semibold text-ambar-texto">
                 Redação incompleta — nota não estimada

@@ -36,7 +36,7 @@ import { useSnapshotCliente } from "@/lib/use-cliente";
 
 type Modo = "texto" | "foto";
 
-type ErroForm = { tema?: string; texto?: string; imagem?: string };
+type ErroForm = { texto?: string; imagem?: string };
 
 const MENSAGENS_ERRO_API: Record<string, string> = {
   entrada_invalida: "Confira os campos e tente de novo.",
@@ -67,7 +67,6 @@ export function FormularioCorrigir() {
 
   const [modo, setModo] = useState<Modo>("texto");
   const [tema, setTema] = useState("");
-  const [detectar, setDetectar] = useState(false);
   const [texto, setTexto] = useState("");
   const [imagem, setImagem] = useState<ImagemPreparada | null>(null);
   const [transcrevendo, setTranscrevendo] = useState(false);
@@ -105,8 +104,6 @@ export function FormularioCorrigir() {
 
   function validar(): boolean {
     const e: ErroForm = {};
-    if (!detectar && tema.trim().length < 5)
-      e.tema = "Informe o tema ou marque “detectar pelo texto”.";
     if (modo === "texto") {
       if (texto.trim().length < TEXTO_MINIMO)
         e.texto = `Texto muito curto para uma redação (mínimo ${TEXTO_MINIMO} caracteres).`;
@@ -178,7 +175,8 @@ export function FormularioCorrigir() {
     setEnviando(true);
     try {
       // Sempre texto: a foto já virou texto revisável no passo de transcrição (spec Step 2).
-      const corpo = { tema: detectar ? undefined : tema.trim(), texto: texto.trim() };
+      // Tema é opcional: se vazio, a API detecta pelo próprio texto (temaDetectado).
+      const corpo = { tema: tema.trim() || undefined, texto: texto.trim() };
 
       const resp = await fetch("/api/corrigir", {
         method: "POST",
@@ -400,19 +398,7 @@ export function FormularioCorrigir() {
         </div>
 
         <div className="mt-3.5">
-          <SeletorTema
-            tema={tema}
-            detectar={detectar}
-            aoMudarTema={(v) => {
-              setTema(v);
-              if (erros.tema) setErros((e) => ({ ...e, tema: undefined }));
-            }}
-            aoMudarDetectar={(v) => {
-              setDetectar(v);
-              if (v) setErros((e) => ({ ...e, tema: undefined }));
-            }}
-            erro={erros.tema}
-          />
+          <SeletorTema tema={tema} aoMudarTema={setTema} />
         </div>
 
         {erroApi && (
