@@ -14,10 +14,13 @@ export function UploadFoto({
   imagem,
   aoMudar,
   erro,
+  travado,
 }: {
   imagem: ImagemPreparada | null;
   aoMudar: (img: ImagemPreparada | null) => void;
   erro?: string;
+  /** true enquanto a foto atual está sendo transcrita — evita trocar de foto no meio do pedido. */
+  travado?: boolean;
 }) {
   const inputCamera = useRef<HTMLInputElement>(null);
   const inputArquivo = useRef<HTMLInputElement>(null);
@@ -27,7 +30,7 @@ export function UploadFoto({
   const descId = useId();
 
   async function tratar(arquivo: File | undefined) {
-    if (!arquivo) return;
+    if (!arquivo || processando) return;
     setErroLocal(null);
     setProcessando(true);
     try {
@@ -55,6 +58,7 @@ export function UploadFoto({
         capture="environment"
         className="sr-only"
         aria-describedby={descId}
+        disabled={travado}
         onChange={(e) => tratar(e.target.files?.[0])}
       />
       <input
@@ -63,6 +67,7 @@ export function UploadFoto({
         accept="image/*"
         className="sr-only"
         aria-describedby={descId}
+        disabled={travado}
         onChange={(e) => tratar(e.target.files?.[0])}
       />
 
@@ -87,14 +92,16 @@ export function UploadFoto({
               <button
                 type="button"
                 onClick={() => inputArquivo.current?.click()}
-                className="text-azul min-h-[44px] font-bold"
+                disabled={travado}
+                className="text-azul min-h-[44px] font-bold disabled:opacity-60"
               >
                 Trocar
               </button>
               <button
                 type="button"
                 onClick={() => aoMudar(null)}
-                className="text-vermelho-texto inline-flex min-h-[44px] items-center gap-1 font-bold"
+                disabled={travado}
+                className="text-vermelho-texto inline-flex min-h-[44px] items-center gap-1 font-bold disabled:opacity-60"
               >
                 <IconeX width={16} height={16} />
                 Remover

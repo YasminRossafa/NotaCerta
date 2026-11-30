@@ -1,11 +1,6 @@
 import "server-only";
 
-import {
-  ApiError,
-  GoogleGenAI,
-  type GenerateContentResponse,
-  type Part,
-} from "@google/genai";
+import { ApiError, GoogleGenAI, type GenerateContentResponse, type Part } from "@google/genai";
 import {
   ErroProvider,
   logDebugAi,

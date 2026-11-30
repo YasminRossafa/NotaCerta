@@ -29,11 +29,7 @@ export interface AiProvider {
 }
 
 export type CodigoErroProvider =
-  | "configuracao"
-  | "limite_taxa"
-  | "recusado"
-  | "indisponivel"
-  | "timeout";
+  "configuracao" | "limite_taxa" | "recusado" | "indisponivel" | "timeout";
 
 export class ErroProvider extends Error {
   constructor(

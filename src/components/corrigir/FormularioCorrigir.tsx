@@ -25,7 +25,13 @@ import { useFundador } from "@/lib/fundador-context";
 import { salvarCorrecaoNoHistorico } from "@/lib/historico";
 import type { ImagemPreparada } from "@/lib/imagem";
 import { salvarResultado } from "@/lib/resultado-store";
-import { CorrecaoSchema, ErroApiSchema, TEXTO_MAXIMO, TEXTO_MINIMO } from "@/lib/schema";
+import {
+  CorrecaoSchema,
+  ErroApiSchema,
+  TEXTO_MAXIMO,
+  TEXTO_MINIMO,
+  TranscricaoSchema,
+} from "@/lib/schema";
 import { useSnapshotCliente } from "@/lib/use-cliente";
 
 type Modo = "texto" | "foto";
@@ -36,10 +42,14 @@ const MENSAGENS_ERRO_API: Record<string, string> = {
   entrada_invalida: "Confira os campos e tente de novo.",
   texto_curto: "O texto é curto demais para ser uma redação. Cole a redação completa.",
   imagem_ilegivel:
-    "Não conseguimos ler a foto. Tente outra com mais luz e a folha inteira no quadro.",
+    "Não consegui ler a foto. Tente com mais luz, sem sombras e com a folha inteira no enquadramento.",
   nao_e_redacao:
     "O conteúdo enviado não parece uma redação dissertativa. Confira o texto ou a foto.",
   saida_invalida: "A correção veio incompleta. Tente novamente em alguns segundos.",
+  limite_provedor: "Muitas correções ao mesmo tempo. Aguarde alguns instantes e tente de novo.",
+  tempo_esgotado: "A conexão demorou demais. Tente de novo.",
+  // Reservado para quando o provedor está realmente fora do ar (spec Step 3) — todas as outras
+  // causas conhecidas (bloqueio de segurança, foto ilegível, limite, timeout) têm código próprio.
   api_indisponivel: "O corretor está fora do ar neste momento. Tente de novo em instantes.",
   configuracao:
     "O servidor não está configurado: falta a chave da API. Crie um .env.local com ANTHROPIC_API_KEY (veja o README, seção “Como obter e configurar a chave de API”) e reinicie o servidor.",
@@ -60,6 +70,9 @@ export function FormularioCorrigir() {
   const [detectar, setDetectar] = useState(false);
   const [texto, setTexto] = useState("");
   const [imagem, setImagem] = useState<ImagemPreparada | null>(null);
+  const [transcrevendo, setTranscrevendo] = useState(false);
+  const [transcricaoOk, setTranscricaoOk] = useState(false);
+  const [erroTranscricao, setErroTranscricao] = useState<string | null>(null);
   const [erros, setErros] = useState<ErroForm>({});
   const [erroApi, setErroApi] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
@@ -106,6 +119,52 @@ export function FormularioCorrigir() {
     return Object.keys(e).length === 0;
   }
 
+  /** Passo 1 do fluxo de foto (spec Step 2): só transcreve, não consome a cota mensal. */
+  async function transcrever(img: ImagemPreparada) {
+    setErroTranscricao(null);
+    setTranscrevendo(true);
+    try {
+      const resp = await fetch("/api/transcrever", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ imagemBase64: img.base64, imagemMime: img.mime }),
+      });
+      const json: unknown = await resp.json().catch(() => null);
+
+      if (!resp.ok) {
+        const erro = ErroApiSchema.safeParse(json);
+        const codigo = erro.success ? erro.data.erro : "api_indisponivel";
+        setErroTranscricao(
+          MENSAGENS_ERRO_API[codigo] ??
+            (erro.success ? erro.data.mensagem : "Algo deu errado. Tente novamente."),
+        );
+        return;
+      }
+
+      const parsed = TranscricaoSchema.safeParse(json);
+      if (!parsed.success) {
+        setErroTranscricao(MENSAGENS_ERRO_API.saida_invalida);
+        return;
+      }
+
+      setTexto(parsed.data.texto);
+      setTranscricaoOk(true);
+      setModo("texto");
+    } catch {
+      setErroTranscricao("Sem conexão com o servidor. Verifique sua internet e tente de novo.");
+    } finally {
+      setTranscrevendo(false);
+    }
+  }
+
+  function trocarFoto() {
+    setImagem(null);
+    setTranscricaoOk(false);
+    setErroTranscricao(null);
+    setTexto("");
+    setModo("foto");
+  }
+
   async function enviar(ev: FormEvent) {
     ev.preventDefault();
     setErroApi(null);
@@ -118,14 +177,8 @@ export function FormularioCorrigir() {
 
     setEnviando(true);
     try {
-      const corpo =
-        modo === "texto"
-          ? { tema: detectar ? undefined : tema.trim(), texto: texto.trim() }
-          : {
-              tema: detectar ? undefined : tema.trim(),
-              imagemBase64: imagem!.base64,
-              imagemMime: imagem!.mime,
-            };
+      // Sempre texto: a foto já virou texto revisável no passo de transcrição (spec Step 2).
+      const corpo = { tema: detectar ? undefined : tema.trim(), texto: texto.trim() };
 
       const resp = await fetch("/api/corrigir", {
         method: "POST",
@@ -157,11 +210,10 @@ export function FormularioCorrigir() {
 
       if (!fundador) registrarUso();
       limparRascunho();
-      salvarResultado({ correcao: parsed.data, origem: modo === "foto" ? "imagem" : "texto" });
+      salvarResultado({ correcao: parsed.data, origem: transcricaoOk ? "imagem" : "texto" });
       if (fundador) {
         // Histórico (spec "Minha evolução"): só para o Plano Fundador, só neste navegador.
-        const textoOriginal = modo === "foto" ? (parsed.data.transcricao ?? "") : texto.trim();
-        salvarCorrecaoNoHistorico({ resultado: parsed.data, textoOriginal });
+        salvarCorrecaoNoHistorico({ resultado: parsed.data, textoOriginal: texto.trim() });
       }
       router.push("/resultado");
     } catch {
@@ -250,6 +302,26 @@ export function FormularioCorrigir() {
           hidden={modo !== "texto"}
           className="mt-3.5"
         >
+          {transcricaoOk && imagem && (
+            <div className="border-trilho bg-cinza-fundo mb-3 flex items-center justify-between gap-3 rounded-[14px] border px-3 py-2">
+              <div className="flex items-center gap-2 overflow-hidden">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={imagem.previewUrl}
+                  alt=""
+                  className="h-10 w-10 shrink-0 rounded-md object-cover"
+                />
+                <span className="text-slate truncate text-[13px]">Foto da redação enviada</span>
+              </div>
+              <button
+                type="button"
+                onClick={trocarFoto}
+                className="text-azul min-h-[36px] shrink-0 font-bold underline"
+              >
+                Trocar foto
+              </button>
+            </div>
+          )}
           <div className="relative">
             <label htmlFor={`${tabsId}-texto`} className="sr-only">
               Texto da redação
@@ -275,9 +347,11 @@ export function FormularioCorrigir() {
             <ContadorPalavras texto={texto} className="absolute right-3 bottom-2.5" />
           </div>
           <p id={`${tabsId}-ajuda`} className="text-slate mt-2 text-[13px]">
-            {fundador
-              ? "Esta correção entra no seu histórico de evolução, salvo só neste navegador."
-              : "Não guardamos o texto depois da correção."}
+            {transcricaoOk
+              ? "Conferimos a leitura da sua letra. Revise o texto antes de corrigir."
+              : fundador
+                ? "Esta correção entra no seu histórico de evolução, salvo só neste navegador."
+                : "Não guardamos o texto depois da correção."}
           </p>
           {erros.texto && (
             <p
@@ -299,12 +373,30 @@ export function FormularioCorrigir() {
         >
           <UploadFoto
             imagem={imagem}
+            travado={transcrevendo}
             aoMudar={(img) => {
               setImagem(img);
+              setTranscricaoOk(false);
+              setErroTranscricao(null);
               if (img && erros.imagem) setErros((e) => ({ ...e, imagem: undefined }));
+              if (img) transcrever(img);
             }}
             erro={erros.imagem}
           />
+          {erroTranscricao && (
+            <Aviso tom="erro" titulo="Não foi possível ler a foto" className="mt-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <span>{erroTranscricao}</span>
+                <button
+                  type="button"
+                  onClick={() => imagem && transcrever(imagem)}
+                  className="text-azul min-h-[36px] shrink-0 font-bold underline"
+                >
+                  Tentar de novo
+                </button>
+              </div>
+            </Aviso>
+          )}
         </div>
 
         <div className="mt-3.5">
@@ -342,7 +434,8 @@ export function FormularioCorrigir() {
         </div>
       </form>
 
-      {enviando && <OverlayCorrigindo comImagem={modo === "foto"} />}
+      {transcrevendo && <OverlayCorrigindo variante="transcrevendo" />}
+      {enviando && <OverlayCorrigindo variante="corrigindo" />}
 
       {/* Fora do <form>: o modal tem seu próprio formulário de e-mail (sem <form> aninhado). */}
       <ModalUpgrade
