@@ -17,11 +17,8 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  icons: {
-    icon: "/notacerta-icone.png",
-    shortcut: "/notacerta-icone.png",
-    apple: "/notacerta-icone.png",
-  },
+  // Ícones vêm de app/icon.png e app/apple-icon.png (convenção de arquivo do App Router);
+  // nada a declarar aqui.
   title: {
     default: "NotaCerta — Corretor de redação ENEM gratuito com método",
     template: "%s · NotaCerta",
