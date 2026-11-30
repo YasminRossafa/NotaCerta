@@ -3,10 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { ControleFundador } from "@/components/freemium/ControleFundador";
 import { AlternadorTema } from "@/components/layout/AlternadorTema";
+import { EntradaPlano } from "@/components/layout/EntradaPlano";
 import { Logo } from "@/components/layout/Logo";
-import { Botao } from "@/components/ui/Botao";
 import { IconeMenu, IconeX } from "@/components/ui/Icones";
 import { cn } from "@/lib/cn";
 import { NAV_LINKS } from "@/lib/site";
@@ -36,35 +35,31 @@ export function Cabecalho() {
           aria-label="Principal"
           className="bg-pilula border-pilula-borda flex items-center gap-2 rounded-[999px] border py-2 pr-2.5 pl-4 shadow-[var(--shadow-1)] backdrop-blur-xl sm:pl-5"
         >
-          <Logo className="mr-auto" altura={32} />
+          <Logo className="mr-auto" />
 
           <div className="hidden items-center gap-0.5 lg:flex">
-            {NAV_LINKS.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                aria-current={ehAtivo(l.href) ? "page" : undefined}
-                className={cn(
-                  "inline-flex min-h-[44px] items-center rounded-full px-3.5 text-sm font-semibold transition-colors",
-                  ehAtivo(l.href)
-                    ? "bg-azul-claro text-azul-escuro"
-                    : "text-slate hover:bg-azul-claro hover:text-azul-escuro",
-                )}
-              >
-                {l.rotulo}
-              </Link>
-            ))}
+            {NAV_LINKS.map((l) =>
+              l.href === "/precos" ? (
+                <EntradaPlano key={l.href} ativo={ehAtivo(l.href)} />
+              ) : (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  aria-current={ehAtivo(l.href) ? "page" : undefined}
+                  className={cn(
+                    "inline-flex min-h-[44px] items-center rounded-full px-3.5 text-sm font-semibold transition-colors",
+                    ehAtivo(l.href)
+                      ? "bg-azul-claro text-azul-escuro"
+                      : "text-slate hover:bg-azul-claro hover:text-azul-escuro",
+                  )}
+                >
+                  {l.rotulo}
+                </Link>
+              ),
+            )}
           </div>
 
-          <ControleFundador className="hidden xl:flex" />
           <AlternadorTema />
-
-          {/* O wrapper é quem esconde: `hidden` perderia para o `inline-flex` do Botao. */}
-          <span className="hidden sm:contents">
-            <Botao href="/precos" variante="navy" tamanho="sm">
-              Plano Fundador
-            </Botao>
-          </span>
 
           <button
             type="button"
@@ -85,27 +80,25 @@ export function Cabecalho() {
           className="bg-superficie border-borda mt-2 rounded-[20px] border p-2 shadow-[var(--shadow-2)] lg:hidden"
         >
           <div className="flex flex-col gap-1">
-            {NAV_LINKS.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                aria-current={ehAtivo(l.href) ? "page" : undefined}
-                className={cn(
-                  "flex min-h-[48px] items-center rounded-2xl px-4 font-semibold transition-colors",
-                  ehAtivo(l.href)
-                    ? "bg-azul-claro text-azul-escuro"
-                    : "text-navy hover:bg-cinza-fundo",
-                )}
-              >
-                {l.rotulo}
-              </Link>
-            ))}
-            <div className="border-borda mt-1 flex items-center justify-between gap-2 border-t px-2 pt-3 pb-1">
-              <ControleFundador />
-              <Botao href="/precos" variante="navy" tamanho="sm" className="sm:hidden">
-                Plano Fundador
-              </Botao>
-            </div>
+            {NAV_LINKS.map((l) =>
+              l.href === "/precos" ? (
+                <EntradaPlano key={l.href} ativo={ehAtivo(l.href)} variante="mobile" />
+              ) : (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  aria-current={ehAtivo(l.href) ? "page" : undefined}
+                  className={cn(
+                    "flex min-h-[48px] items-center rounded-2xl px-4 font-semibold transition-colors",
+                    ehAtivo(l.href)
+                      ? "bg-azul-claro text-azul-escuro"
+                      : "text-navy hover:bg-cinza-fundo",
+                  )}
+                >
+                  {l.rotulo}
+                </Link>
+              ),
+            )}
           </div>
         </div>
       </div>
