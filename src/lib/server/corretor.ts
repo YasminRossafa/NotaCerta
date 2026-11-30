@@ -12,12 +12,21 @@ import { PROMPT_ACERVO_CABECALHO, PROMPT_METODO } from "@/lib/server/metodo-prom
 import { ErroProvider, obterProvider } from "@/lib/ai/provider";
 
 /**
- * Serviço de correção (spec §9). Único lugar do projeto que fala com o provedor de IA
- * (Anthropic ou Gemini, escolhido por `AI_PROVIDER` — ver `lib/ai/provider.ts`).
+ * Serviço de correção e transcrição (spec §9 / Step 2). Único lugar do projeto que fala com
+ * o provedor de IA (Anthropic ou Gemini, escolhido por `AI_PROVIDER` — ver `lib/ai/provider.ts`).
  */
 
 export type CodigoErroCorretor =
-  "configuracao" | "api_indisponivel" | "saida_invalida" | "entrada_invalida";
+  | "configuracao"
+  | "api_indisponivel"
+  | "saida_invalida"
+  | "entrada_invalida"
+  | "imagem_ilegivel"
+  | "tempo_esgotado"
+  | "limite_provedor";
+
+/** Abaixo disso, a transcrição da foto é tratada como ilegível (spec Step 3). */
+const TRANSCRICAO_MINIMA = 15;
 
 export class ErroCorretor extends Error {
   constructor(
@@ -144,7 +153,7 @@ async function chamarProvider(
       imageMime: entrada.imagemMime,
     });
   } catch (e) {
-    throw traduzirErroProvider(e);
+    throw traduzirErroProvider(e, Boolean(entrada.imagemBase64));
   }
 
   let json: unknown;
@@ -188,7 +197,27 @@ export async function corrigirRedacao(entrada: Entrada, maxRepertorio = 3): Prom
   return validado.data;
 }
 
-function traduzirErroProvider(e: unknown): ErroCorretor {
+/**
+ * Transcreve a foto para texto puro (spec Step 2: 1º passo do fluxo em duas etapas).
+ * Não consome a cota mensal de correções — só `corrigirRedacao` consome (ver route.ts).
+ */
+export async function transcreverFoto(imagemBase64: string, imagemMime: string): Promise<string> {
+  const provider = await obterProvider();
+  let bruto: string;
+  try {
+    bruto = await provider.transcreverImagem({ imageBase64: imagemBase64, imageMime: imagemMime });
+  } catch (e) {
+    throw traduzirErroProvider(e, true);
+  }
+
+  const texto = bruto.trim();
+  if (texto.length < TRANSCRICAO_MINIMA) {
+    throw new ErroCorretor("imagem_ilegivel", "Não conseguimos ler o conteúdo da foto.");
+  }
+  return texto;
+}
+
+function traduzirErroProvider(e: unknown, temImagem: boolean): ErroCorretor {
   if (e instanceof ErroProvider) {
     switch (e.codigo) {
       case "configuracao":
@@ -197,11 +226,17 @@ function traduzirErroProvider(e: unknown): ErroCorretor {
         // Limite momentâneo do provedor (ex.: cota da camada gratuita) — distinto do
         // limite_mensal do plano gratuito do NotaCerta (spec §9.1/§13).
         return new ErroCorretor(
-          "api_indisponivel",
-          "Limite de uso do provedor de IA atingido, tente em instantes.",
+          "limite_provedor",
+          "Muitas correções ao mesmo tempo. Aguarde alguns instantes e tente de novo.",
         );
+      case "timeout":
+        return new ErroCorretor("tempo_esgotado", e.message);
       case "recusado":
-        return new ErroCorretor("saida_invalida", e.message);
+        // Bloqueio de segurança / corte de tokens / "ILEGIVEL": com imagem, é quase sempre a
+        // foto que não deu para ler — não o provedor fora do ar (spec Step 1.4/Step 3).
+        return temImagem
+          ? new ErroCorretor("imagem_ilegivel", "Não conseguimos ler o conteúdo da foto.")
+          : new ErroCorretor("saida_invalida", e.message);
       case "indisponivel":
       default:
         return new ErroCorretor("api_indisponivel", e.message);

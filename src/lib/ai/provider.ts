@@ -17,11 +17,23 @@ export type EntradaProvider = {
   imageMime?: string;
 };
 
+export type EntradaTranscricao = {
+  imageBase64: string;
+  imageMime: string;
+};
+
 export interface AiProvider {
   corrigirRedacao(entrada: EntradaProvider): Promise<string>;
+  /** Transcreve a foto para texto puro (spec: passo 1 do fluxo em duas etapas). */
+  transcreverImagem(entrada: EntradaTranscricao): Promise<string>;
 }
 
-export type CodigoErroProvider = "configuracao" | "limite_taxa" | "recusado" | "indisponivel";
+export type CodigoErroProvider =
+  | "configuracao"
+  | "limite_taxa"
+  | "recusado"
+  | "indisponivel"
+  | "timeout";
 
 export class ErroProvider extends Error {
   constructor(
@@ -31,6 +43,15 @@ export class ErroProvider extends Error {
     super(mensagem);
     this.name = "ErroProvider";
   }
+}
+
+/**
+ * Log de diagnóstico só quando `DEBUG_AI=1` (nunca em produção por padrão). NUNCA logar o
+ * conteúdo da redação/transcrição nem a chave — só metadados técnicos (spec §14, Step 1).
+ */
+export function logDebugAi(contexto: string, dados: Record<string, unknown>): void {
+  if (process.env.DEBUG_AI !== "1") return;
+  console.error(`[DEBUG_AI] ${contexto}`, dados);
 }
 
 /** Nome do provedor configurado (não lança; usado para checagens leves antes de consumir cota). */

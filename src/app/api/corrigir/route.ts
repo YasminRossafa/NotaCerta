@@ -24,6 +24,9 @@ const STATUS_POR_ERRO: Record<ErroCorretor["codigo"], number> = {
   api_indisponivel: 503,
   saida_invalida: 502,
   entrada_invalida: 400,
+  imagem_ilegivel: 422,
+  tempo_esgotado: 504,
+  limite_provedor: 429,
 };
 
 function responderErro(corpo: ErroApi, status: number, cookie?: string): NextResponse<ErroApi> {

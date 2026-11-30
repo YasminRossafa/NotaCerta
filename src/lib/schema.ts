@@ -155,11 +155,14 @@ export const MIMES_IMAGEM = ["image/jpeg", "image/png", "image/webp", "image/gif
 export const TEXTO_MINIMO = 200;
 export const TEXTO_MAXIMO = 12000;
 
+/** ~1,65 MB de imagem crua em base64 — acima do alvo de 1,5 MB do cliente, com folga (spec lib/imagem.ts). */
+export const IMAGEM_BASE64_MAXIMO = 2_200_000;
+
 export const EntradaSchema = z
   .object({
     tema: z.string().trim().max(300).optional(),
     texto: z.string().trim().max(TEXTO_MAXIMO).optional(),
-    imagemBase64: z.string().max(9_000_000).optional(),
+    imagemBase64: z.string().max(IMAGEM_BASE64_MAXIMO).optional(),
     imagemMime: z.enum(MIMES_IMAGEM).optional(),
   })
   .refine((e) => Boolean(e.texto) || Boolean(e.imagemBase64), {
@@ -171,6 +174,16 @@ export const EntradaSchema = z
 
 export type Entrada = z.infer<typeof EntradaSchema>;
 
+/** Entrada de `/api/transcrever` (spec: só a foto, nunca o texto). */
+export const EntradaImagemSchema = z.object({
+  imagemBase64: z.string().min(1).max(IMAGEM_BASE64_MAXIMO),
+  imagemMime: z.enum(MIMES_IMAGEM),
+});
+export type EntradaImagem = z.infer<typeof EntradaImagemSchema>;
+
+export const TranscricaoSchema = z.object({ texto: z.string().min(1) });
+export type Transcricao = z.infer<typeof TranscricaoSchema>;
+
 /* ------------------------------- erros da API ------------------------------ */
 
 export const CODIGOS_ERRO = [
@@ -181,6 +194,8 @@ export const CODIGOS_ERRO = [
   "nao_e_redacao",
   "saida_invalida",
   "api_indisponivel",
+  "tempo_esgotado",
+  "limite_provedor",
   "configuracao",
 ] as const;
 
