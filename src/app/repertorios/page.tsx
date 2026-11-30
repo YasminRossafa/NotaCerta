@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ExploradorRepertorios } from "@/components/repertorios/ExploradorRepertorios";
 import { Botao } from "@/components/ui/Botao";
-import { FONTE_ACERVO, REPERTORIOS, temasDoAcervo } from "@/lib/repertorios";
+import { FONTE_ACERVO, acervoPublico, temasDoAcervo } from "@/lib/acervo";
 
 export const metadata: Metadata = {
   title: "Repertórios socioculturais para redação ENEM por tema",
@@ -28,7 +28,7 @@ export default function PaginaRepertorios() {
       </header>
 
       <div className="mt-8">
-        <ExploradorRepertorios itens={REPERTORIOS} temas={temas} />
+        <ExploradorRepertorios itens={acervoPublico()} temas={temas} />
       </div>
 
       <div className="card bg-azul-claro mt-10 flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">

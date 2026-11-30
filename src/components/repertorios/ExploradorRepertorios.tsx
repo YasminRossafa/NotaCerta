@@ -1,6 +1,7 @@
 "use client";
 
 import { useDeferredValue, useMemo, useState } from "react";
+import { BalaoExemplo } from "@/components/repertorios/BalaoExemplo";
 import { CartaoRepertorio } from "@/components/repertorios/CartaoRepertorio";
 import { IconeLupa, IconeX } from "@/components/ui/Icones";
 import { cn } from "@/lib/cn";
@@ -9,14 +10,14 @@ import {
   ROTULO_CATEGORIA,
   filtrarRepertorios,
   type Categoria,
-  type Repertorio,
+  type RepertorioPublico,
 } from "@/lib/repertorios";
 
 export function ExploradorRepertorios({
   itens,
   temas,
 }: {
-  itens: Repertorio[];
+  itens: RepertorioPublico[];
   temas: { tema: string; total: number }[];
 }) {
   const [busca, setBusca] = useState("");
@@ -117,7 +118,9 @@ export function ExploradorRepertorios({
           <ul className="grid gap-4 md:grid-cols-2">
             {resultado.map((r) => (
               <li key={r.id} className="scroll-mt-24" id={r.id}>
-                <CartaoRepertorio item={r} />
+                <BalaoExemplo item={r}>
+                  <CartaoRepertorio item={r} />
+                </BalaoExemplo>
               </li>
             ))}
           </ul>
