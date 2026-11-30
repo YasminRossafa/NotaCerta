@@ -3,7 +3,7 @@ import { Bloqueado } from "@/components/freemium/Bloqueado";
 import { CartaoRepertorio } from "@/components/repertorios/CartaoRepertorio";
 import { IconeLivro } from "@/components/ui/Icones";
 import type { Gating } from "@/lib/gating";
-import { repertorioPorId } from "@/lib/repertorios";
+import { repertorioPorId } from "@/lib/acervo";
 import type { Correcao } from "@/lib/schema";
 
 /** Seção "Repertórios" (spec §11.4): cartões do acervo curado, com o gating do plano grátis. */

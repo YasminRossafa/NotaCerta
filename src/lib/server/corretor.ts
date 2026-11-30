@@ -1,6 +1,6 @@
 import "server-only";
 
-import { acervoCondensado, repertorioPorId } from "@/lib/repertorios";
+import { acervoCondensado, repertorioPorId } from "@/lib/acervo";
 import {
   CorrecaoModeloSchema,
   CorrecaoSchema,
