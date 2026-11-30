@@ -28,6 +28,11 @@ const LINHAS: { recurso: string; gratis: boolean | string; fundador: boolean | s
     gratis: "1 sugestão",
     fundador: "Completo (4–5 por tema)",
   },
+  {
+    recurso: "Parágrafo-exemplo com cada repertório (balão)",
+    gratis: false,
+    fundador: true,
+  },
   { recurso: "Histórico e progresso", gratis: false, fundador: true },
   { recurso: "Exportar em PDF", gratis: false, fundador: true },
 ];
@@ -68,7 +73,10 @@ export default function PaginaPrecos() {
 
       <div className="mx-auto mt-10 grid max-w-4xl gap-5 md:grid-cols-2">
         {/* Grátis */}
-        <section className="card card-elevavel flex flex-col p-6 sm:p-7" aria-labelledby="plano-gratis">
+        <section
+          className="card card-elevavel flex flex-col p-6 sm:p-7"
+          aria-labelledby="plano-gratis"
+        >
           <h2 id="plano-gratis" className="text-navy text-2xl font-semibold">
             Grátis
           </h2>
@@ -99,7 +107,7 @@ export default function PaginaPrecos() {
 
         {/* Fundador */}
         <section
-          className="bg-navy-fixo sobre-navy relative flex flex-col rounded-[20px] p-6 shadow-[var(--shadow-3)] transition-transform duration-300 sm:-translate-y-3 sm:p-7 sm:hover:-translate-y-5 motion-reduce:transform-none dark:shadow-[var(--nc-brilho-tool)] dark:ring-1 dark:ring-white/10"
+          className="bg-navy-fixo sobre-navy relative flex flex-col rounded-[20px] p-6 shadow-[var(--shadow-3)] transition-transform duration-300 motion-reduce:transform-none sm:-translate-y-3 sm:p-7 sm:hover:-translate-y-5 dark:shadow-[var(--nc-brilho-tool)] dark:ring-1 dark:ring-white/10"
           aria-labelledby="plano-fundador"
         >
           <span className="bg-ambar text-navy-fixo absolute -top-3 left-6 rounded-full px-3 py-1 text-xs font-extrabold shadow-[0_8px_16px_-6px_var(--color-ambar)]">
@@ -122,6 +130,7 @@ export default function PaginaPrecos() {
               "Correções ilimitadas",
               "Todas as reescritas, parágrafo por parágrafo",
               "Repertório completo para cada tema",
+              "Veja como citar cada repertório em um parágrafo de exemplo",
               "Histórico e progresso entre correções",
               "Exportar a correção em PDF",
             ].map((t) => (
