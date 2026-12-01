@@ -184,15 +184,22 @@ h1 {
 
 /* Texto corrido justificado em todo o site (item 2 do polish): parágrafos de
    conteúdo (copy, cartões, balão, redação, apontamentos, resumo, planos,
-   rodapé) ficam justificados por padrão, com hifenização em pt-BR. Elementos
-   intencionalmente centralizados (hero, CTA, estado vazio) usam `.text-center`
-   num ancestral — e ficam de fora por essa exceção, sem precisar marcar cada
-   parágrafo. */
+   rodapé) ficam justificados por padrão, com hifenização em pt-BR. Cobre
+   `<p>`, itens de lista de benefícios, `<dd>` de apontamentos e legendas —
+   mas não itens de lista que são só um link de navegação (menu, rodapé).
+   Elementos intencionalmente centralizados (hero, CTA, estado vazio) usam
+   `.text-center` num ancestral — e ficam de fora por essa exceção, sem
+   precisar marcar cada parágrafo. `.texto-corrido` é o escape para blocos que
+   não podem ser `<p>` (ex.: o conteúdo de `Aviso`, que às vezes embrulha
+   outros elementos). */
 @layer base {
-  p:not(:where(.text-center, .text-center *)) {
+  :where(p, blockquote, dd, figcaption):not(:where(.text-center, .text-center *)),
+  li:not(:where(.text-center, .text-center *, :has(> a:only-child))),
+  .texto-corrido {
     text-align: justify;
     text-justify: inter-word;
     hyphens: auto;
+    overflow-wrap: break-word;
   }
 }
 

@@ -154,7 +154,7 @@ export function PalcoFlutuante() {
         className="bg-superficie border-l-vermelho nc-boiar absolute bottom-[90px] -left-5 w-[240px] -rotate-[3deg] rounded-[20px] border-l-[5px] px-4 py-3.5 shadow-[var(--shadow-2)] transition-[translate] duration-150 ease-out [animation-delay:-4s]"
       >
         <b className="text-vermelho-texto text-xs tracking-[0.04em]">C1 · CRASE</b>
-        <span className="text-navy mt-0.5 block text-[13px] leading-snug">
+        <span className="texto-corrido text-navy mt-0.5 block text-[13px] leading-snug">
           “dirigem às regiões”: o verbo pede a preposição “a” + artigo.
         </span>
       </div>

@@ -69,8 +69,8 @@ function Celula({ valor }: { valor: boolean | string }) {
 export default function PaginaPrecos() {
   return (
     <div className="container-nc py-10 md:py-14">
-      <header className="mx-auto max-w-2xl text-center">
-        <h1 className="text-navy text-3xl font-semibold sm:text-4xl">
+      <header className="mx-auto max-w-2xl">
+        <h1 className="text-navy text-center text-3xl font-semibold sm:text-4xl">
           O grátis entrega valor de verdade. O Fundador tira o limite.
         </h1>
         <p className="text-slate mt-3">
