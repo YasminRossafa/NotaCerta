@@ -182,6 +182,20 @@ h1 {
   line-height: 1.03;
 }
 
+/* Texto corrido justificado em todo o site (item 2 do polish): parágrafos de
+   conteúdo (copy, cartões, balão, redação, apontamentos, resumo, planos,
+   rodapé) ficam justificados por padrão, com hifenização em pt-BR. Elementos
+   intencionalmente centralizados (hero, CTA, estado vazio) usam `.text-center`
+   num ancestral — e ficam de fora por essa exceção, sem precisar marcar cada
+   parágrafo. */
+@layer base {
+  p:not(:where(.text-center, .text-center *)) {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+  }
+}
+
 ::selection {
   background: color-mix(in srgb, var(--color-ambar) 45%, transparent);
   color: var(--color-navy);
