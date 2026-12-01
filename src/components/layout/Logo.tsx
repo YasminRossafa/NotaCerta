@@ -5,31 +5,41 @@ import Link from "next/link";
 import { cn } from "@/lib/cn";
 import { useTema } from "@/lib/tema";
 
-type Variante = "colorida" | "escura";
+type Familia = "menu" | "completa";
+type Variante = "clara" | "escura";
 
 /**
- * Logo do projeto (arquivos em /public). Os dois PNGs têm fundo chapado —
- * branco na versão clara, #022336 na escura — então a logo é apresentada como
- * um "chip" de cantos arredondados: a borda arredondada é intencional e o
- * retângulo do arquivo nunca aparece como emenda.
+ * Logo do projeto (arquivos em /public, fundo transparente).
+ *
+ * NOTA: `logo-menu-claro.png` não foi entregue — a variante clara de "menu" usa
+ * `logo-completa-claro.png` (mesma arte, proporção quase idêntica) como substituta
+ * até o arquivo correto chegar.
  */
-const ARQUIVO: Record<Variante, string> = {
-  colorida: "/notacerta-logo-clara.png",
-  escura: "/notacerta-logo-escura.png",
+const ARQUIVOS: Record<Familia, Record<Variante, { src: string; w: number; h: number }>> = {
+  menu: {
+    clara: { src: "/logo-completa-claro.png", w: 2376, h: 654 },
+    escura: { src: "/logo-menu-escuro.png", w: 3168, h: 888 },
+  },
+  completa: {
+    clara: { src: "/logo-completa-claro.png", w: 2376, h: 654 },
+    escura: { src: "/logo-completa-escuro.png", w: 2376, h: 666 },
+  },
 };
 
 export function Logo({
   className,
+  familia = "menu",
   variante,
-  altura = 28,
 }: {
   className?: string;
-  /** Sem valor, segue o tema: a versão escura foi feita para fundo escuro. */
+  /** "menu" (cabeçalho, acompanha o tema) ou "completa" (rodapé, sempre sobre fundo escuro). */
+  familia?: Familia;
+  /** Sem valor, segue o tema do site. */
   variante?: Variante;
-  altura?: number;
 }) {
   const tema = useTema();
-  const efetiva: Variante = variante ?? (tema === "escuro" ? "escura" : "colorida");
+  const efetiva: Variante = variante ?? (tema === "escuro" ? "escura" : "clara");
+  const arquivo = ARQUIVOS[familia][efetiva];
 
   return (
     <Link
@@ -37,22 +47,18 @@ export function Logo({
       className={cn("inline-flex shrink-0 items-center", className)}
       aria-label="NotaCerta — página inicial"
     >
-      <span
+      <Image
+        src={arquivo.src}
+        alt="NotaCerta"
+        width={arquivo.w}
+        height={arquivo.h}
+        priority
+        sizes="280px"
         className={cn(
-          "inline-flex overflow-hidden rounded-[9px]",
-          efetiva === "escura" ? "ring-1 ring-white/10" : "ring-1 ring-black/5",
+          "w-auto",
+          familia === "menu" ? "h-8 md:h-10 lg:h-11" : "h-9",
         )}
-      >
-        <Image
-          src={ARQUIVO[efetiva]}
-          alt="NotaCerta"
-          width={900}
-          height={320}
-          priority
-          sizes="200px"
-          style={{ height: altura, width: "auto" }}
-        />
-      </span>
+      />
     </Link>
   );
 }

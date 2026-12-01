@@ -1,5 +1,3 @@
-import acervoBruto from "../../data/repertorios.json";
-
 /** Categorias do acervo (spec §8.6). */
 export const CATEGORIAS = [
   "filme",
@@ -38,6 +36,26 @@ export const DESCRICAO_USO: Record<UsoRepertorio, string> = {
   d2: "Citação filosófica, sociológica ou literária (D2)",
 };
 
+/** Rótulo do balão de exemplo em /repertorios (recurso do Plano Fundador). */
+export const ROTULO_EXEMPLO: Record<UsoRepertorio, string> = {
+  introducao: "Exemplo em introdução",
+  d1: "Exemplo em Desenvolvimento 1",
+  d2: "Exemplo em Desenvolvimento 2",
+};
+
+/**
+ * Parágrafo-modelo que cita o repertório (acervo v2). `destaque` é um trecho
+ * exato de `texto` — a frase em que o repertório entra. `rascunho` marca o que
+ * ainda não passou pela revisão do professor.
+ */
+export type ExemploDeUso = {
+  tipo: UsoRepertorio;
+  tema: string;
+  texto: string;
+  destaque: string;
+  rascunho?: boolean;
+};
+
 export type Repertorio = {
   id: string;
   titulo: string;
@@ -47,57 +65,30 @@ export type Repertorio = {
   comoUsar: string;
   temas: string[];
   uso: UsoRepertorio[];
+  /** Ausente em itens ainda sem parágrafo-exemplo: o balão simplesmente não aparece. */
+  exemploDeUso?: ExemploDeUso;
 };
-
-type AcervoArquivo = {
-  versao: number;
-  fonte: string;
-  observacao: string;
-  categorias: string[];
-  itens: Repertorio[];
-};
-
-const acervo = acervoBruto as AcervoArquivo;
-
-/** Todos os itens do acervo curado, na ordem do arquivo. */
-export const REPERTORIOS: Repertorio[] = acervo.itens;
-export const FONTE_ACERVO = acervo.fonte;
-
-const porId = new Map(REPERTORIOS.map((r) => [r.id, r]));
-
-/** Busca um repertório pelo id. Retorna undefined se o id não existir no acervo. */
-export function repertorioPorId(id: string): Repertorio | undefined {
-  return porId.get(id);
-}
-
-/** Lista de temas (tags) únicos, ordenada alfabeticamente, com contagem. */
-export function temasDoAcervo(): { tema: string; total: number }[] {
-  const mapa = new Map<string, number>();
-  for (const r of REPERTORIOS) for (const t of r.temas) mapa.set(t, (mapa.get(t) ?? 0) + 1);
-  return [...mapa.entries()]
-    .map(([tema, total]) => ({ tema, total }))
-    .sort((a, b) => a.tema.localeCompare(b.tema, "pt-BR"));
-}
 
 /**
- * Versão condensada do acervo para o system prompt (spec §9): só id, titulo, temas e uso.
- * Ordem e formato determinísticos para o prompt caching funcionar.
+ * Item como ele vai para o navegador: sem o parágrafo-exemplo, que é do Plano
+ * Fundador e só sai por /api/repertorios/exemplos, com o cookie conferido. Só
+ * `temExemplo` viaja, para a UI saber se existe balão para aquele item.
  */
-export function acervoCondensado(): string {
-  return REPERTORIOS.map(
-    (r) => `- ${r.id} | ${r.titulo} | temas: ${r.temas.join(", ")} | uso: ${r.uso.join(", ")}`,
-  ).join("\n");
-}
+export type RepertorioPublico = Omit<Repertorio, "exemploDeUso"> & { temExemplo: boolean };
 
-function normalizar(s: string): string {
+/** O que o CartaoRepertorio precisa — serve tanto para o item completo quanto para o público. */
+export type ItemCartao = Omit<Repertorio, "exemploDeUso">;
+
+/** Minúsculas, sem acento — usado no filtro do /repertorios e na shortlist do corretor. */
+export function normalizar(s: string): string {
   return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 }
 
 /** Filtro de busca usado na página /repertorios (cliente). */
-export function filtrarRepertorios(
-  itens: Repertorio[],
+export function filtrarRepertorios<T extends ItemCartao>(
+  itens: T[],
   { busca, categoria, tema }: { busca?: string; categoria?: Categoria | ""; tema?: string },
-): Repertorio[] {
+): T[] {
   const q = busca ? normalizar(busca.trim()) : "";
   return itens.filter((r) => {
     if (categoria && r.categoria !== categoria) return false;

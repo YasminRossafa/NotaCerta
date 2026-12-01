@@ -8,7 +8,7 @@ import {
   DESCRICAO_USO,
   ROTULO_CATEGORIA,
   ROTULO_USO,
-  type Repertorio,
+  type ItemCartao,
   type UsoRepertorio,
 } from "@/lib/repertorios";
 
@@ -41,7 +41,7 @@ export function CartaoRepertorio({
   className,
   id,
 }: {
-  item: Repertorio;
+  item: ItemCartao;
   porqueCombina?: string;
   linkAcervo?: boolean;
   className?: string;

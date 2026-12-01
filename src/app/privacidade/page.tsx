@@ -66,7 +66,6 @@ export default function PaginaPrivacidade() {
             </a>
             .
           </p>
-          {/* TODO(claudia): revisar este aviso com responsável legal e incluir razão social/CNPJ. */}
         </Secao>
       </article>
     </div>

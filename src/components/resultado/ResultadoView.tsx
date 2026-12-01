@@ -74,12 +74,27 @@ function Resultado({
     aberto: false,
     motivo: "recurso",
   });
+  const [exportando, setExportando] = useState(false);
+  const [erroExportar, setErroExportar] = useState<string | null>(null);
 
   const pedirUpgrade = (recurso: string) => setModal({ aberto: true, motivo: "recurso", recurso });
 
   function irParaParagrafo(indice: number) {
     setParagrafoAtivo(indice);
     setSecao("paragrafos");
+  }
+
+  async function exportarPdf() {
+    setErroExportar(null);
+    setExportando(true);
+    try {
+      const { exportarCorrecaoPdf } = await import("@/lib/pdf/exportar-correcao-pdf");
+      await exportarCorrecaoPdf({ correcao, gating, geradoEm: new Date() });
+    } catch {
+      setErroExportar("Não foi possível gerar o PDF agora. Tente de novo em instantes.");
+    } finally {
+      setExportando(false);
+    }
   }
 
   return (
@@ -99,8 +114,16 @@ function Resultado({
       <CabecalhoResumo
         correcao={correcao}
         aoAbrirRedacaoCompleta={() => setGavetaAberta(true)}
-        aoExportar={() => (fundador ? window.print() : pedirUpgrade("Exportar em PDF"))}
+        aoExportar={() => (fundador ? exportarPdf() : pedirUpgrade("Exportar em PDF"))}
+        exportando={exportando}
       />
+      {erroExportar && (
+        <div className="container-nc pt-4 print:hidden">
+          <Aviso tom="erro" compacto>
+            {erroExportar}
+          </Aviso>
+        </div>
+      )}
 
       <div className="container-nc py-6">
         <div className="grid min-w-0 gap-6 lg:grid-cols-[220px_minmax(0,1fr)] lg:items-start print:block">

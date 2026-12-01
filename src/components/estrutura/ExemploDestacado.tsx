@@ -13,15 +13,19 @@ import { ROTULO_PARAGRAFO } from "@/lib/schema";
  * e apaga o resto; clicar fixa o realce, para quem usa toque ou quer ler com calma.
  * A troca de tema faz o texto desaparecer e voltar suavemente.
  */
+/** Rótulo ativo, identificado também pelo parágrafo — a legenda de um parágrafo nunca
+ *  deve realçar o rótulo de mesmo nome em outro parágrafo (ex.: "Conectivo" em D1 e D2). */
+type RotuloAtivo = { paragrafoChave: string; rotulo: string };
+
 export function ExemploDestacado({ exemplos }: { exemplos: Exemplo[] }) {
   const [idx, setIdx] = useState(0);
-  const [fixado, setFixado] = useState<string | null>(null);
-  const [sobrevoado, setSobrevoado] = useState<string | null>(null);
+  const [fixado, setFixado] = useState<RotuloAtivo | null>(null);
+  const [sobrevoado, setSobrevoado] = useState<RotuloAtivo | null>(null);
   const seletorId = useId();
   const exemplo = exemplos[idx];
 
   // O que está fixado manda; o mouse só pré-visualiza.
-  const rotuloAtivo = fixado ?? sobrevoado;
+  const ativo = fixado ?? sobrevoado;
 
   return (
     <div className="space-y-5">
@@ -59,9 +63,12 @@ export function ExemploDestacado({ exemplos }: { exemplos: Exemplo[] }) {
         <div key={exemplo.id} className="divide-borda animate-[nc-surgir_.35s_ease-out] divide-y">
           {exemplo.paragrafos.map((p, i) => {
             const legendaParagrafo = legendaDoTipo(p.tipo);
+            const paragrafoChave = `${exemplo.id}-${p.tipo}`;
+            const rotuloAtivo =
+              ativo !== null && ativo.paragrafoChave === paragrafoChave ? ativo.rotulo : null;
             return (
               <section
-                key={`${exemplo.id}-${p.tipo}`}
+                key={paragrafoChave}
                 aria-label={ROTULO_PARAGRAFO[p.tipo]}
                 className="grid gap-5 p-5 sm:p-7 lg:grid-cols-[minmax(0,1fr)_220px]"
               >
@@ -107,20 +114,24 @@ export function ExemploDestacado({ exemplos }: { exemplos: Exemplo[] }) {
                   <ul className="flex flex-wrap gap-1.5 lg:flex-col lg:gap-1">
                     {legendaParagrafo.map((r) => {
                       const cor = corDoRotulo(r);
-                      const ativo = rotuloAtivo === r;
+                      const estaAtivo = rotuloAtivo === r;
+                      const fixadoAqui =
+                        fixado?.paragrafoChave === paragrafoChave && fixado.rotulo === r;
                       return (
                         <li key={r}>
                           <button
                             type="button"
-                            aria-pressed={fixado === r}
-                            onClick={() => setFixado(fixado === r ? null : r)}
-                            onMouseEnter={() => setSobrevoado(r)}
+                            aria-pressed={fixadoAqui}
+                            onClick={() =>
+                              setFixado(fixadoAqui ? null : { paragrafoChave, rotulo: r })
+                            }
+                            onMouseEnter={() => setSobrevoado({ paragrafoChave, rotulo: r })}
                             onMouseLeave={() => setSobrevoado(null)}
-                            onFocus={() => setSobrevoado(r)}
+                            onFocus={() => setSobrevoado({ paragrafoChave, rotulo: r })}
                             onBlur={() => setSobrevoado(null)}
                             className={cn(
                               "flex min-h-[44px] w-full items-center gap-2 rounded-xl px-2 text-left text-sm transition-colors",
-                              ativo ? "bg-azul-claro text-azul-escuro" : "hover:bg-cinza-fundo",
+                              estaAtivo ? "bg-azul-claro text-azul-escuro" : "hover:bg-cinza-fundo",
                             )}
                           >
                             <span
@@ -131,7 +142,7 @@ export function ExemploDestacado({ exemplos }: { exemplos: Exemplo[] }) {
                               )}
                               aria-hidden="true"
                             />
-                            <span className={ativo ? "font-bold" : "text-navy"}>{r}</span>
+                            <span className={estaAtivo ? "font-bold" : "text-navy"}>{r}</span>
                           </button>
                         </li>
                       );

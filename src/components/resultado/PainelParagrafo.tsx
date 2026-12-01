@@ -100,15 +100,22 @@ export function PainelParagrafo({
         <ChecklistModelo itens={paragrafo.checklistModelo} />
       </BlocoColapsavel>
 
-      {paragrafo.reescrita && (
+      {paragrafo.reescrita ? (
         <BlocoColapsavel titulo="Reescrita" abertoInicialmente={Boolean(abertoInicialmente)}>
           <BlocoReescrita
             original={paragrafo.textoOriginal}
             reescrita={paragrafo.reescrita}
             bloqueada={reescritaBloqueada}
             aoPedirUpgrade={aoPedirUpgrade}
+            repertorioUsadoId={paragrafo.repertorioUsadoId}
           />
         </BlocoColapsavel>
+      ) : (
+        paragrafo.reescritaIndisponivel && (
+          <BlocoColapsavel titulo="Reescrita" abertoInicialmente={false}>
+            <p className="text-slate text-sm italic">Reescrita indisponível para este parágrafo.</p>
+          </BlocoColapsavel>
+        )
       )}
     </div>
   );

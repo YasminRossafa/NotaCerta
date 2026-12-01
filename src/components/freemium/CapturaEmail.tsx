@@ -9,7 +9,7 @@ import { useSnapshotCliente } from "@/lib/use-cliente";
 
 /**
  * Captura de e-mail com consentimento explícito (LGPD, spec §13/§14).
- * Guarda a intenção localmente; envio a um backend fica como TODO em freemium.ts.
+ * Guarda a intenção só localmente (ver `salvarIntencaoEmail` em freemium.ts).
  */
 export function CapturaEmail({
   origem,

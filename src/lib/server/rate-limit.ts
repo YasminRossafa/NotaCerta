@@ -4,9 +4,8 @@ import "server-only";
  * Rate limit por dispositivo (spec §13): cookie anônimo `nc_did` + contador mensal em memória.
  * Reseta no mês civil (ex.: virou dia 1, o contador zera).
  *
- * TODO(claudia): em serverless (Vercel) a memória não é compartilhada entre instâncias nem
- * sobrevive a cold starts, então este limite é "melhor esforço". Para valer de verdade,
- * trocar o Map por um store externo (Upstash Redis / Vercel KV) mantendo esta interface.
+ * Em serverless (Vercel) a memória não é compartilhada entre instâncias nem sobrevive a cold
+ * starts, então este limite é "melhor esforço" (ver limitações conhecidas no README).
  */
 
 export const COOKIE_DISPOSITIVO = "nc_did";

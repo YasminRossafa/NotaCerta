@@ -17,13 +17,16 @@ import {
  * Único ponto de contato com a Anthropic. Não loga o conteúdo da redação (spec §14).
  */
 
-export const maxDuration = 120; // segundos — correção com visão pode levar ~1 min
+export const maxDuration = 180; // segundos — correção com visão + possíveis retries de reescrita
 
 const STATUS_POR_ERRO: Record<ErroCorretor["codigo"], number> = {
   configuracao: 500,
   api_indisponivel: 503,
   saida_invalida: 502,
   entrada_invalida: 400,
+  imagem_ilegivel: 422,
+  tempo_esgotado: 504,
+  limite_provedor: 429,
 };
 
 function responderErro(corpo: ErroApi, status: number, cookie?: string): NextResponse<ErroApi> {

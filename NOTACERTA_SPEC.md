@@ -1,6 +1,6 @@
 # NOTACERTA — Especificação do Produto e do Site (contexto para o agente de código)
 
-> **Para o agente (Fable):** este arquivo é a fonte de verdade do projeto. Leia-o inteiro antes de escrever qualquer código. Construa na ordem da seção **16. Ordem de construção**. Quando uma decisão não estiver aqui, prefira a opção mais simples que respeite a arquitetura da seção 5 e deixe um comentário `// TODO(claudia):` em vez de inventar regra de negócio. Não exponha a chave da API no cliente em nenhuma hipótese.
+> **Para o agente de código:** este arquivo é a fonte de verdade do projeto. Leia-o inteiro antes de escrever qualquer código. Construa na ordem da seção **16. Ordem de construção**. Quando uma decisão não estiver aqui, prefira a opção mais simples que respeite a arquitetura da seção 5 e deixe um comentário `// TODO:` em vez de inventar regra de negócio. Não exponha a chave da API no cliente em nenhuma hipótese.
 
 ---
 
@@ -67,15 +67,15 @@ Navegador renderiza a tela de resultado
 ```
 ANTHROPIC_API_KEY=            # chave secreta — NUNCA commitar, NUNCA NEXT_PUBLIC
 ANTHROPIC_MODEL=claude-sonnet-5-5
-NOTACERTA_FREE_LIMIT_DIARIO=1 # correções grátis por dia por dispositivo
+NOTACERTA_FREE_LIMIT_MENSAL=2 # correções grátis por mês por dispositivo
 ```
 
 ## 7. Rotas / páginas
 
 | Rota | O quê | SEO |
 |---|---|---|
-| `/` | Landing: proposta de valor, como funciona, prova social, CTA "Corrigir redação grátis" | alta (título/meta para "corretor de redação ENEM gratuito") |
-| `/corrigir` | A ferramenta: entrada da redação (texto ou foto) + tema → chama a API → leva ao resultado | média |
+| `/` | **A ferramenta já na abertura** (v2): entrada da redação (texto ou foto) + tema → chama a API → leva ao resultado; abaixo, correção de exemplo, 3 passos curtos, planos resumidos e FAQ curto | alta (título/meta para "corretor de redação ENEM gratuito") |
+| `/corrigir` | Redireciona para `/` (v2) | — |
 | `/resultado` | Renderiza o resultado da correção (recebe o objeto da resposta; se recarregar sem dados, oferece voltar a `/corrigir`) | nenhuma (noindex) |
 | `/estrutura` | A estrutura da redação explicada (introdução → D1 → D2 → conclusão, com os 7 elementos) **+ redações-modelo com cada parte destacada por cor** (seção 8.7). Página de estudo e de SEO. | alta (conteúdo) |
 | `/repertorios` | Acervo de repertórios (seção 8.6), navegável e filtrável por categoria e por tema. Página de estudo e de SEO. | alta (conteúdo) |
@@ -163,7 +163,7 @@ Entrada (`POST`, JSON), validada com Zod:
 // pelo menos um de texto|imagemBase64 é obrigatório
 ```
 Passos:
-1. **Rate limit** por dispositivo (header/cookie com id anônimo) — `NOTACERTA_FREE_LIMIT_DIARIO`. Estourou → responde `429` com `{ erro: "limite_diario", upgrade: true }` (o cliente abre o modal de upgrade).
+1. **Rate limit** por dispositivo (header/cookie com id anônimo) — `NOTACERTA_FREE_LIMIT_MENSAL`. Estourou → responde `429` com `{ erro: "limite_mensal", upgrade: true }` (o cliente abre o modal de upgrade).
 2. Monta as mensagens: **system prompt = método (seção 8)** + **uma versão condensada do acervo de repertórios** (só `id`, `titulo`, `temas`, `uso` de cada item de `data/repertorios.json`), tudo marcado para **prompt caching** (é grande e estático → `cache_control`). Depois, a mensagem do usuário com o tema + a redação (texto, ou imagem em bloco de visão se vier foto). Instrua o modelo a **escolher 2–3 repertórios do acervo** cujos `temas`/`uso` combinem com o tema da redação e a **retornar os `id`s** no campo `repertorioSugestoes` (seção 12) — nunca inventar repertório fora da lista.
 3. Chama `claude-sonnet-5-5`, `temperature: 0.2`, `max_tokens: ~3500`. Se veio imagem, incluir o bloco de imagem para o modelo transcrever antes de corrigir.
 4. **Força saída JSON** no schema da seção 12. Validar com Zod; se o modelo devolver algo fora do schema, pedir 1 reparo ou responder `502` tratado.
@@ -240,9 +240,9 @@ A UI renderiza a partir desse objeto. Validar com Zod tanto na saída da API qua
 
 ## 13. Freemium (regras de negócio)
 
-- **Grátis:** 1 correção/dia; nota + competências + apontamentos de todos os parágrafos + **1 reescrita** (a do parágrafo mais crítico) + resumo. As demais reescritas e o repertório completo aparecem borrados com `ModalUpgrade`.
+- **Grátis:** 2 correções por mês; nota + competências + apontamentos de todos os parágrafos + **1 reescrita** (a do parágrafo mais crítico) + resumo. As demais reescritas e o repertório completo aparecem borrados com `ModalUpgrade`.
 - **Plano Fundador (pago):** correções ilimitadas, todas as reescritas, repertório completo por tema, histórico/progresso e exportar em PDF.
-- No MVP, **o grátis funciona de verdade**; o pago é "stub": o gating e o `ModalUpgrade` existem e capturam e-mail/intenção, mas não há cobrança ainda (`// TODO(claudia): pagamento`). O objetivo do protótipo é validar uso e captar interessados.
+- No MVP, **o grátis funciona de verdade**; o pago é "stub": o gating e o `ModalUpgrade` existem e capturam e-mail/intenção, mas não há cobrança ainda (`// TODO: pagamento`). O objetivo do protótipo é validar uso e captar interessados.
 - **Captura de e-mail:** pedir ao mostrar o resultado ("salve sua correção / receba melhorias") ou ao pedir a 2ª correção. Guardar intenção localmente + `// TODO` para enviar a um backend/lista depois.
 
 ## 14. Legal e confiança (LGPD)
@@ -263,7 +263,7 @@ Contraste AA, navegação por teclado, `alt` em ícones significativos, foco vis
 4. **`/corrigir`:** formulário com abas "Colar texto" / "Enviar foto", campo de tema (com opção "não sei o tema → detectar"), validação, estado de carregando.
 5. **`/api/corrigir`:** Anthropic SDK no servidor, system prompt do método (seção 8) + acervo condensado (seção 9), prompt caching, visão para imagem, saída JSON validada com Zod, rate limit, tratamento de erro. Variáveis de ambiente (seção 6).
 6. **`/resultado`:** render completo do schema (seção 11), responsivo (duas colunas no desktop) — `AnelDeNota`, `BarraCompetencia`, `CartaoParagrafo` com destaque e reescrita colapsável, `CartaoRepertorio` (puxando do acervo), resumo.
-7. **Freemium:** limite diário, `ModalUpgrade`, captura de e-mail, borrões no conteúdo pago.
+7. **Freemium:** limite mensal, `ModalUpgrade`, captura de e-mail, borrões no conteúdo pago.
 8. **Páginas de apoio:** `/estrutura` (explicação dos elementos + exemplos destacados de `data/exemplos-estrutura.json`, seção 8.7) e `/precos`; polish, estados de erro/vazio, revisão de acessibilidade e responsividade (360/768/1280px), `README` com passos de rodar e deploy.
 
 ## 17. Fora de escopo no MVP (não construir agora)
@@ -274,3 +274,13 @@ App nativo; múltiplos vestibulares além do ENEM; fórum/comunidade; cobrança 
 
 ### Resumo para o agente
 Construa um site **Next.js + TS + Tailwind**, **mobile-first**, cuja rota de API no servidor chama o **claude-sonnet-5-5** com o **método da seção 8** como system prompt (com prompt caching) e devolve o **JSON da seção 12**, que a **tela de resultado da seção 11** renderiza. A chave da API nunca aparece no cliente. A versão gratuita funciona de ponta a ponta; o pago é stub com gating e captura de e-mail. Priorize a tela de resultado — é o diferencial do produto.
+
+
+## 18. Revisão v2 (pós-protótipo) — o que mudou
+
+1. **Home = ferramenta.** `/` abre direto no formulário de correção. Abaixo (curto): "Ver correção de exemplo" (manter, foi aprovada), 3 passos em uma linha cada, resumo dos planos com link para `/precos`, FAQ de 4–5 perguntas. Remover seções repetitivas e blocos explicativos longos.
+2. **`/estrutura`.** Cards separados: Introdução, **Desenvolvimento 1**, **Desenvolvimento 2** (parágrafos distintos, com problemática e repertório próprios) e Conclusão. A **legenda de rótulos é por parágrafo** (`legendaPorParagrafo` em `data/exemplos-estrutura.json`). **Um exemplo por tema**, navegável por seletor de tema; ao adicionar tema novo, adicionar exemplo.
+3. **Tema novo ENEM 2026:** "A valorização do Sistema Único de Saúde (SUS) como direito universal" — em toda lista/seletor de temas, em `/estrutura` (exemplo `sus`), no acervo (itens `sicko`, `a-peste`, `pni`, `lei-organica-saude`) e na detecção de tema da API.
+4. **Plano grátis:** 2 correções/mês (`NOTACERTA_FREE_LIMIT_MENSAL=2`, erro `limite_mensal`, contador "1 de 2 neste mês", reset no mês civil). Todos os textos de UI/preços/FAQ atualizados. Demais planos inalterados.
+5. **Visual:** sem "eyebrows" (frases pequenas acima de títulos, como "O método"/"Na prática"); títulos diretos. Direção: sóbrio e editorial-escolar, sem gradientes/glow/blobs, sem emoji decorativo, sem cards todos iguais com ícone-em-círculo; tipografia sans única (Plus Jakarta Sans/Inter) com hierarquia por peso e tamanho; cantos 12–16px; sombras mínimas; azul #2563EB como único acento; muito respiro. Logo em `public/` (SVG/PNG).
+6. **Chave de API:** o README deve ter a seção "Como obter e configurar a chave" (criar conta no Console da Anthropic, gerar chave em API keys, colar em `.env.local` na raiz como `ANTHROPIC_API_KEY=...`, reiniciar `npm run dev`, nunca commitar). Não afirmar que existe crédito grátis: informar que o uso da API é cobrado à parte do plano Claude e que o usuário deve conferir créditos/limites no próprio Console.

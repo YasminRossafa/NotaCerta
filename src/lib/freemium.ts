@@ -9,6 +9,16 @@
 
 export const LIMITE_GRATIS_PADRAO = 2;
 
+/** Preço mensal do Plano Fundador (demo: só exibição, sem fluxo de cobrança). */
+export const PRECO_FUNDADOR_MENSAL = 19.9;
+
+const FORMATADOR_BRL = new Intl.NumberFormat("pt-BR", {
+  style: "currency",
+  currency: "BRL",
+});
+
+export const PRECO_FUNDADOR_FORMATADO = `${FORMATADOR_BRL.format(PRECO_FUNDADOR_MENSAL)}/mês`;
+
 const CHAVES = {
   uso: "nc:uso",
   email: "nc:email",
@@ -79,7 +89,6 @@ export function salvarIntencaoEmail(
     interesseFundador: interesseFundador || Boolean(existente?.interesseFundador),
   };
   gravar(CHAVES.email, registro);
-  // TODO(claudia): enviar a intenção para um backend/lista (ex.: rota /api/leads → planilha ou CRM).
 }
 
 export function emailValido(email: string): boolean {

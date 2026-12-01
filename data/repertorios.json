@@ -1,7 +1,7 @@
 {
-  "versao": 1,
+  "versao": 2,
   "fonte": "Apostila de Redação para o ENEM — CEC (Cursinho Educação e Cidadania), UFSCar Sorocaba",
-  "observacao": "Acervo curado. 'uso' indica onde o repertório encaixa no método: introducao (contextualização), d1 (citação científica/dados/fatos), d2 (citação filosófica/literária/sociológica). 'temas' são tags para busca e para casar com o tema da redação.",
+  "observacao": "Acervo curado. 'uso' indica onde o repertório encaixa no método: introducao (contextualização), d1 (citação científica/dados/fatos), d2 (citação filosófica/literária/sociológica). 'temas' são tags para busca e para casar com o tema da redação. 'exemploDeUso' = parágrafo-modelo (rascunho, revisar pela professora) mostrando como citar o repertório; 'destaque' é a frase do texto que usa a citação (substring exata de 'texto'). Sem estatísticas inventadas: o aluno deve citar o dado mais recente da fonte.",
   "categorias": [
     "filme",
     "conto-fabula",
@@ -21,8 +21,23 @@
       "categoria": "filme",
       "resumo": "Retrata a desigualdade social, a luta de classes e a hierarquia econômica.",
       "comoUsar": "Abrir uma introdução sobre desigualdade, exclusão social ou disparidade de renda.",
-      "temas": ["desigualdade", "classe social", "economia", "trabalho"],
-      "uso": ["introducao", "d2"]
+      "temas": [
+        "desigualdade",
+        "classe social",
+        "economia",
+        "trabalho"
+      ],
+      "uso": [
+        "introducao",
+        "d2"
+      ],
+      "exemploDeUso": {
+        "tipo": "introducao",
+        "tema": "Desigualdade social no Brasil",
+        "texto": "No filme sul-coreano \"Parasita\", a família Kim vive em um porão enquanto os Park habitam uma mansão, o que ilustra a distância entre as classes sociais. Fora da ficção, essa realidade se repete no Brasil, onde a desigualdade social ainda limita o acesso a direitos básicos. Isso ocorre tanto pela concentração de renda quanto pela baixa oferta de oportunidades de qualificação para a população pobre.",
+        "destaque": "No filme sul-coreano \"Parasita\", a família Kim vive em um porão enquanto os Park habitam uma mansão, o que ilustra a distância entre as classes sociais.",
+        "rascunho": true
+      }
     },
     {
       "id": "cidade-de-deus",
@@ -31,8 +46,23 @@
       "categoria": "filme",
       "resumo": "Violência urbana, criminalidade e marginalização de jovens das periferias.",
       "comoUsar": "Contextualizar temas de violência, segurança pública ou exclusão periférica.",
-      "temas": ["violência", "periferia", "juventude", "segurança"],
-      "uso": ["introducao", "d2"]
+      "temas": [
+        "violência",
+        "periferia",
+        "juventude",
+        "segurança"
+      ],
+      "uso": [
+        "introducao",
+        "d2"
+      ],
+      "exemploDeUso": {
+        "tipo": "introducao",
+        "tema": "Violência contra jovens das periferias brasileiras",
+        "texto": "No filme \"Cidade de Deus\", crianças da periferia carioca crescem cercadas pelo tráfico e acabam absorvidas pela criminalidade. Na realidade brasileira, a violência que envolve jovens das periferias persiste como um desafio nacional. Tal cenário decorre da ausência do Estado em comunidades vulneráveis e da falta de perspectivas de estudo e emprego para a juventude.",
+        "destaque": "No filme \"Cidade de Deus\", crianças da periferia carioca crescem cercadas pelo tráfico e acabam absorvidas pela criminalidade.",
+        "rascunho": true
+      }
     },
     {
       "id": "matrix",
@@ -41,8 +71,23 @@
       "categoria": "filme",
       "resumo": "Manipulação da informação, controle e a ilusão da realidade pela tecnologia.",
       "comoUsar": "Temas de tecnologia, dependência digital, fake news e alienação.",
-      "temas": ["tecnologia", "informação", "fake news", "alienação"],
-      "uso": ["introducao", "d2"]
+      "temas": [
+        "tecnologia",
+        "informação",
+        "fake news",
+        "alienação"
+      ],
+      "uso": [
+        "introducao",
+        "d2"
+      ],
+      "exemploDeUso": {
+        "tipo": "introducao",
+        "tema": "Disseminação de fake news no Brasil",
+        "texto": "No filme \"Matrix\", os humanos vivem em uma realidade simulada sem perceber que estão sendo enganados. De modo semelhante, a disseminação de notícias falsas no Brasil faz muitos cidadãos acreditarem em versões distorcidas dos fatos. Isso se deve à falta de educação midiática e à velocidade com que as redes sociais espalham conteúdos sem checagem.",
+        "destaque": "No filme \"Matrix\", os humanos vivem em uma realidade simulada sem perceber que estão sendo enganados.",
+        "rascunho": true
+      }
     },
     {
       "id": "tempos-modernos",
@@ -51,8 +96,23 @@
       "categoria": "filme",
       "resumo": "Crítica à desumanização do trabalho e à alienação na sociedade industrial.",
       "comoUsar": "Temas de trabalho, exploração, automação e condições laborais.",
-      "temas": ["trabalho", "indústria", "exploração", "tecnologia"],
-      "uso": ["introducao", "d2"]
+      "temas": [
+        "trabalho",
+        "indústria",
+        "exploração",
+        "tecnologia"
+      ],
+      "uso": [
+        "introducao",
+        "d2"
+      ],
+      "exemploDeUso": {
+        "tipo": "introducao",
+        "tema": "Precarização do trabalho no Brasil contemporâneo",
+        "texto": "No filme \"Tempos Modernos\", Charlie Chaplin retrata um operário reduzido a uma peça da linha de montagem, submetido a ritmos exaustivos. Na sociedade brasileira atual, a precarização do trabalho ainda faz muitos profissionais enfrentarem jornadas extensas e pouca proteção. Isso acontece pela fragilidade da fiscalização e pela informalidade, que deixa trabalhadores sem direitos.",
+        "destaque": "No filme \"Tempos Modernos\", Charlie Chaplin retrata um operário reduzido a uma peça da linha de montagem, submetido a ritmos exaustivos.",
+        "rascunho": true
+      }
     },
     {
       "id": "wall-e",
@@ -61,8 +121,22 @@
       "categoria": "filme",
       "resumo": "Consumismo exagerado, poluição e degradação ambiental levados ao extremo.",
       "comoUsar": "Temas de meio ambiente, consumo e sustentabilidade.",
-      "temas": ["meio ambiente", "consumo", "sustentabilidade"],
-      "uso": ["introducao", "d2"]
+      "temas": [
+        "meio ambiente",
+        "consumo",
+        "sustentabilidade"
+      ],
+      "uso": [
+        "introducao",
+        "d2"
+      ],
+      "exemploDeUso": {
+        "tipo": "introducao",
+        "tema": "Consumo excessivo e degradação ambiental no Brasil",
+        "texto": "Na animação \"Wall-E\", a Terra aparece coberta de lixo, abandonada por uma humanidade que vive para consumir. No Brasil, o consumo desenfreado também gera acúmulo de resíduos e danos ao meio ambiente. Esse quadro resulta da cultura do descarte e da deficiência na gestão de resíduos sólidos nos municípios.",
+        "destaque": "Na animação \"Wall-E\", a Terra aparece coberta de lixo, abandonada por uma humanidade que vive para consumir.",
+        "rascunho": true
+      }
     },
     {
       "id": "a-rede-social",
@@ -71,8 +145,22 @@
       "categoria": "filme",
       "resumo": "Origem das redes sociais, privacidade de dados e impactos das relações digitais.",
       "comoUsar": "Temas de privacidade, redes sociais e relações mediadas por tecnologia.",
-      "temas": ["tecnologia", "privacidade", "redes sociais"],
-      "uso": ["introducao", "d2"]
+      "temas": [
+        "tecnologia",
+        "privacidade",
+        "redes sociais"
+      ],
+      "uso": [
+        "introducao",
+        "d2"
+      ],
+      "exemploDeUso": {
+        "tipo": "introducao",
+        "tema": "Violação da privacidade nas redes sociais no Brasil",
+        "texto": "No filme \"A Rede Social\", a criação do Facebook mostra como plataformas digitais nascem da lógica de expor a vida pessoal dos usuários. No Brasil, a exposição de informações privadas na internet é um problema cada vez mais evidente. Isso ocorre pela falta de letramento digital dos usuários e pelo uso comercial dos dados pelas empresas de tecnologia.",
+        "destaque": "No filme \"A Rede Social\", a criação do Facebook mostra como plataformas digitais nascem da lógica de expor a vida pessoal dos usuários.",
+        "rascunho": true
+      }
     },
     {
       "id": "o-poco",
@@ -81,8 +169,23 @@
       "categoria": "filme",
       "resumo": "Alegoria da distribuição desigual de recursos e do egoísmo humano.",
       "comoUsar": "Temas de desigualdade, fome, distribuição de renda e solidariedade.",
-      "temas": ["desigualdade", "fome", "economia", "solidariedade"],
-      "uso": ["introducao", "d2"]
+      "temas": [
+        "desigualdade",
+        "fome",
+        "economia",
+        "solidariedade"
+      ],
+      "uso": [
+        "introducao",
+        "d2"
+      ],
+      "exemploDeUso": {
+        "tipo": "introducao",
+        "tema": "Fome e desigualdade no Brasil",
+        "texto": "No filme \"O Poço\", uma prisão vertical distribui comida por plataformas, de modo que os andares de cima consomem em excesso e os de baixo passam fome. No Brasil, a insegurança alimentar revela uma lógica parecida, em que uns têm sobra e outros, escassez. Isso se deve à má distribuição de renda e à insuficiência de políticas públicas de segurança alimentar.",
+        "destaque": "No filme \"O Poço\", uma prisão vertical distribui comida por plataformas, de modo que os andares de cima consomem em excesso e os de baixo passam fome.",
+        "rascunho": true
+      }
     },
     {
       "id": "laranja-mecanica",
@@ -91,8 +194,23 @@
       "categoria": "filme",
       "resumo": "Violência, livre-arbítrio, controle estatal e a eficácia/ética da punição.",
       "comoUsar": "Temas de violência, sistema prisional e papel do Estado.",
-      "temas": ["violência", "Estado", "punição", "liberdade"],
-      "uso": ["introducao", "d2"]
+      "temas": [
+        "violência",
+        "Estado",
+        "punição",
+        "liberdade"
+      ],
+      "uso": [
+        "introducao",
+        "d2"
+      ],
+      "exemploDeUso": {
+        "tipo": "introducao",
+        "tema": "Ressocialização no sistema prisional brasileiro",
+        "texto": "No filme \"Laranja Mecânica\", o Estado tenta condicionar o comportamento de um jovem violento por meio de um tratamento forçado, sem de fato recuperá-lo. No Brasil, o sistema prisional também enfrenta dificuldades para ressocializar quem cumpre pena. Isso decorre da superlotação das unidades e da escassez de programas de educação e trabalho dentro dos presídios.",
+        "destaque": "No filme \"Laranja Mecânica\", o Estado tenta condicionar o comportamento de um jovem violento por meio de um tratamento forçado, sem de fato recuperá-lo.",
+        "rascunho": true
+      }
     },
     {
       "id": "patinho-feio",
@@ -101,8 +219,22 @@
       "categoria": "conto-fabula",
       "resumo": "Exclusão pela diferença, preconceito e busca por identidade e aceitação.",
       "comoUsar": "Temas de inclusão, preconceito, bullying e diversidade.",
-      "temas": ["inclusão", "preconceito", "diversidade", "bullying"],
-      "uso": ["introducao"]
+      "temas": [
+        "inclusão",
+        "preconceito",
+        "diversidade",
+        "bullying"
+      ],
+      "uso": [
+        "introducao"
+      ],
+      "exemploDeUso": {
+        "tipo": "introducao",
+        "tema": "Preconceito e exclusão da diversidade no Brasil",
+        "texto": "No conto \"O Patinho Feio\", de Hans Christian Andersen, o protagonista é rejeitado por ser diferente dos demais. Na sociedade brasileira, a intolerância com a diversidade ainda gera exclusão e sofrimento. Esse cenário se explica pela naturalização de estereótipos e pela falta de debate sobre respeito às diferenças nas escolas.",
+        "destaque": "No conto \"O Patinho Feio\", de Hans Christian Andersen, o protagonista é rejeitado por ser diferente dos demais.",
+        "rascunho": true
+      }
     },
     {
       "id": "joao-e-maria",
@@ -111,8 +243,21 @@
       "categoria": "conto-fabula",
       "resumo": "Abandono infantil, vulnerabilidade e fragilidade da infância diante do descaso.",
       "comoUsar": "Temas de infância, abandono e vulnerabilidade social.",
-      "temas": ["infância", "vulnerabilidade", "família"],
-      "uso": ["introducao"]
+      "temas": [
+        "infância",
+        "vulnerabilidade",
+        "família"
+      ],
+      "uso": [
+        "introducao"
+      ],
+      "exemploDeUso": {
+        "tipo": "introducao",
+        "tema": "Vulnerabilidade de crianças em famílias pobres no Brasil",
+        "texto": "No conto \"João e Maria\", dos Irmãos Grimm, duas crianças são abandonadas na floresta porque a família não tem condições de sustentá-las. No Brasil, a vulnerabilidade de crianças em lares pobres ainda as expõe a riscos como a fome e a violência. Isso decorre da pobreza que atinge muitas famílias e da insuficiência das redes de proteção e acolhimento.",
+        "destaque": "No conto \"João e Maria\", dos Irmãos Grimm, duas crianças são abandonadas na floresta porque a família não tem condições de sustentá-las.",
+        "rascunho": true
+      }
     },
     {
       "id": "chapeuzinho-vermelho",
@@ -121,8 +266,21 @@
       "categoria": "conto-fabula",
       "resumo": "Ingenuidade e os riscos da falta de vigilância e de informação.",
       "comoUsar": "Temas de segurança, proteção e educação preventiva.",
-      "temas": ["segurança", "infância", "informação"],
-      "uso": ["introducao"]
+      "temas": [
+        "segurança",
+        "infância",
+        "informação"
+      ],
+      "uso": [
+        "introducao"
+      ],
+      "exemploDeUso": {
+        "tipo": "introducao",
+        "tema": "Segurança de crianças e adolescentes no ambiente digital",
+        "texto": "No conto \"Chapeuzinho Vermelho\", a menina é enganada por um lobo que se disfarça de avó. De modo análogo, no Brasil, crianças e adolescentes que navegam na internet podem ser enganados por pessoas mal-intencionadas. Isso se deve à falta de supervisão e de orientação sobre os riscos do ambiente digital.",
+        "destaque": "No conto \"Chapeuzinho Vermelho\", a menina é enganada por um lobo que se disfarça de avó.",
+        "rascunho": true
+      }
     },
     {
       "id": "roupa-nova-imperador",
@@ -131,8 +289,21 @@
       "categoria": "conto-fabula",
       "resumo": "Hipocrisia social, manipulação coletiva e a importância de questionar.",
       "comoUsar": "Temas de senso crítico, manipulação e opinião pública.",
-      "temas": ["senso crítico", "manipulação", "informação"],
-      "uso": ["introducao"]
+      "temas": [
+        "senso crítico",
+        "manipulação",
+        "informação"
+      ],
+      "uso": [
+        "introducao"
+      ],
+      "exemploDeUso": {
+        "tipo": "introducao",
+        "tema": "Manipulação da informação e falta de senso crítico no Brasil",
+        "texto": "No conto \"A Roupa Nova do Imperador\", de Andersen, todos elogiam uma roupa inexistente por medo de contrariar a opinião geral. No Brasil, a desinformação circula de forma parecida, pois muitas pessoas repetem conteúdos sem questioná-los. Esse comportamento decorre da carência de pensamento crítico na formação escolar e da pressão dos grupos nas redes sociais.",
+        "destaque": "No conto \"A Roupa Nova do Imperador\", de Andersen, todos elogiam uma roupa inexistente por medo de contrariar a opinião geral.",
+        "rascunho": true
+      }
     },
     {
       "id": "tres-porquinhos",
@@ -141,8 +312,20 @@
       "categoria": "conto-fabula",
       "resumo": "Planejamento, esforço e resiliência diante de ameaças e crises.",
       "comoUsar": "Temas de prevenção, planejamento e políticas de longo prazo.",
-      "temas": ["planejamento", "prevenção"],
-      "uso": ["introducao"]
+      "temas": [
+        "planejamento",
+        "prevenção"
+      ],
+      "uso": [
+        "introducao"
+      ],
+      "exemploDeUso": {
+        "tipo": "introducao",
+        "tema": "Prevenção de desastres naturais no Brasil",
+        "texto": "Na fábula \"Os Três Porquinhos\", apenas a casa construída com planejamento resiste ao ataque do lobo. No Brasil, a falta de prevenção diante de chuvas e deslizamentos mostra como a ausência de planejamento custa caro à população. Isso ocorre pela ocupação irregular de áreas de risco e pelo baixo investimento do poder público em prevenção.",
+        "destaque": "Na fábula \"Os Três Porquinhos\", apenas a casa construída com planejamento resiste ao ataque do lobo.",
+        "rascunho": true
+      }
     },
     {
       "id": "capitaes-da-areia",
@@ -151,8 +334,23 @@
       "categoria": "obra-br",
       "resumo": "Abandono infantil, exclusão social, vida nas ruas e marginalização de jovens.",
       "comoUsar": "Temas de infância, vulnerabilidade, criminalidade e desigualdade.",
-      "temas": ["infância", "exclusão", "juventude", "desigualdade"],
-      "uso": ["introducao", "d2"]
+      "temas": [
+        "infância",
+        "exclusão",
+        "juventude",
+        "desigualdade"
+      ],
+      "uso": [
+        "introducao",
+        "d2"
+      ],
+      "exemploDeUso": {
+        "tipo": "introducao",
+        "tema": "Crianças e adolescentes em situação de rua no Brasil",
+        "texto": "Na obra \"Capitães da Areia\", de Jorge Amado, meninos abandonados vivem em um trapiche de Salvador e sobrevivem de pequenos furtos. No Brasil, crianças e adolescentes em situação de rua ainda enfrentam uma exclusão semelhante. Isso decorre da pobreza familiar e da falha do Estado em garantir proteção e educação a esses jovens.",
+        "destaque": "Na obra \"Capitães da Areia\", de Jorge Amado, meninos abandonados vivem em um trapiche de Salvador e sobrevivem de pequenos furtos.",
+        "rascunho": true
+      }
     },
     {
       "id": "vidas-secas",
@@ -161,8 +359,23 @@
       "categoria": "obra-br",
       "resumo": "Seca, miséria, migração e desigualdade regional no Nordeste brasileiro.",
       "comoUsar": "Temas de desigualdade regional, pobreza e migração.",
-      "temas": ["desigualdade", "pobreza", "Nordeste", "migração"],
-      "uso": ["introducao", "d2"]
+      "temas": [
+        "desigualdade",
+        "pobreza",
+        "Nordeste",
+        "migração"
+      ],
+      "uso": [
+        "introducao",
+        "d2"
+      ],
+      "exemploDeUso": {
+        "tipo": "introducao",
+        "tema": "Miséria e desigualdade social no Brasil",
+        "texto": "Em \"Vidas Secas\", Graciliano Ramos narra a trajetória da família de Fabiano, que luta contra a seca e a pobreza no sertão. Fora da literatura, a miséria ainda atinge parcelas da população brasileira, sobretudo em regiões historicamente negligenciadas. Isso se explica pela má distribuição de renda e pela carência de políticas públicas de longo prazo.",
+        "destaque": "Em \"Vidas Secas\", Graciliano Ramos narra a trajetória da família de Fabiano, que luta contra a seca e a pobreza no sertão.",
+        "rascunho": true
+      }
     },
     {
       "id": "quarto-de-despejo",
@@ -171,8 +384,24 @@
       "categoria": "obra-br",
       "resumo": "Relato real de uma catadora de lixo privada de direitos básicos; pobreza e invisibilidade.",
       "comoUsar": "Temas de pobreza, direitos, fome, trabalho de cuidado e invisibilidade social.",
-      "temas": ["pobreza", "direitos", "mulher", "trabalho", "fome"],
-      "uso": ["introducao", "d2"]
+      "temas": [
+        "pobreza",
+        "direitos",
+        "mulher",
+        "trabalho",
+        "fome"
+      ],
+      "uso": [
+        "introducao",
+        "d2"
+      ],
+      "exemploDeUso": {
+        "tipo": "introducao",
+        "tema": "Fome e invisibilidade social de mulheres pobres no Brasil",
+        "texto": "No livro \"Quarto de Despejo\", Carolina Maria de Jesus relata a fome vivida na favela do Canindé, em São Paulo. No Brasil de hoje, mulheres pobres ainda enfrentam a insegurança alimentar e a invisibilidade social. Isso decorre do descaso do poder público com as comunidades periféricas e do preconceito que silencia vozes como a dela.",
+        "destaque": "No livro \"Quarto de Despejo\", Carolina Maria de Jesus relata a fome vivida na favela do Canindé, em São Paulo.",
+        "rascunho": true
+      }
     },
     {
       "id": "o-cortico",
@@ -181,8 +410,22 @@
       "categoria": "obra-br",
       "resumo": "Retrata a influência do ambiente na formação do indivíduo e a miséria urbana.",
       "comoUsar": "Temas de moradia, desigualdade urbana e condições de vida.",
-      "temas": ["moradia", "desigualdade", "urbano"],
-      "uso": ["introducao", "d2"]
+      "temas": [
+        "moradia",
+        "desigualdade",
+        "urbano"
+      ],
+      "uso": [
+        "introducao",
+        "d2"
+      ],
+      "exemploDeUso": {
+        "tipo": "introducao",
+        "tema": "Déficit habitacional no Brasil",
+        "texto": "Em \"O Cortiço\", Aluísio Azevedo mostra moradores amontoados em condições precárias de habitação. No Brasil, o déficit de moradia digna ainda leva muitas famílias a viver de modo semelhante. Isso decorre do alto custo dos imóveis e da insuficiência de programas habitacionais para a população de baixa renda.",
+        "destaque": "Em \"O Cortiço\", Aluísio Azevedo mostra moradores amontoados em condições precárias de habitação.",
+        "rascunho": true
+      }
     },
     {
       "id": "bras-cubas",
@@ -191,8 +434,22 @@
       "categoria": "obra-br",
       "resumo": "Crítica à elite e à hipocrisia social por meio de um narrador cínico.",
       "comoUsar": "Temas de desigualdade, privilégio e crítica social.",
-      "temas": ["desigualdade", "privilégio", "crítica social"],
-      "uso": ["introducao", "d2"]
+      "temas": [
+        "desigualdade",
+        "privilégio",
+        "crítica social"
+      ],
+      "uso": [
+        "introducao",
+        "d2"
+      ],
+      "exemploDeUso": {
+        "tipo": "introducao",
+        "tema": "Persistência de privilégios e desigualdade no Brasil",
+        "texto": "Em \"Memórias Póstumas de Brás Cubas\", Machado de Assis critica uma elite que usa o privilégio para se manter acima das regras. No Brasil, a persistência de privilégios ainda aprofunda a desigualdade entre os cidadãos. Isso ocorre pela herança de uma estrutura social excludente e pela dificuldade de responsabilizar quem detém poder.",
+        "destaque": "Em \"Memórias Póstumas de Brás Cubas\", Machado de Assis critica uma elite que usa o privilégio para se manter acima das regras.",
+        "rascunho": true
+      }
     },
     {
       "id": "admiravel-mundo-novo",
@@ -201,8 +458,23 @@
       "categoria": "obra-estrangeira",
       "resumo": "Padronização, alienação pelo prazer e manipulação genética e social.",
       "comoUsar": "Temas de tecnologia, controle social, consumo e padronização.",
-      "temas": ["tecnologia", "controle", "consumo", "ciência"],
-      "uso": ["introducao", "d2"]
+      "temas": [
+        "tecnologia",
+        "controle",
+        "consumo",
+        "ciência"
+      ],
+      "uso": [
+        "introducao",
+        "d2"
+      ],
+      "exemploDeUso": {
+        "tipo": "introducao",
+        "tema": "Consumismo e alienação tecnológica no Brasil",
+        "texto": "No livro \"Admirável Mundo Novo\", Aldous Huxley descreve uma sociedade controlada pelo prazer e pelo consumo, em que ninguém questiona a própria condição. No Brasil, o uso excessivo de tecnologias e o consumismo também podem gerar alienação. Isso decorre da lógica de entretenimento constante nas redes e da falta de reflexão crítica sobre os hábitos digitais.",
+        "destaque": "No livro \"Admirável Mundo Novo\", Aldous Huxley descreve uma sociedade controlada pelo prazer e pelo consumo, em que ninguém questiona a própria condição.",
+        "rascunho": true
+      }
     },
     {
       "id": "1984",
@@ -211,8 +483,24 @@
       "categoria": "obra-estrangeira",
       "resumo": "Vigilância, controle do Estado e manipulação da verdade e da informação.",
       "comoUsar": "Temas de privacidade, vigilância, fake news e liberdade de expressão.",
-      "temas": ["vigilância", "informação", "fake news", "liberdade", "Estado"],
-      "uso": ["introducao", "d2"]
+      "temas": [
+        "vigilância",
+        "informação",
+        "fake news",
+        "liberdade",
+        "Estado"
+      ],
+      "uso": [
+        "introducao",
+        "d2"
+      ],
+      "exemploDeUso": {
+        "tipo": "introducao",
+        "tema": "Vigilância digital e violação da privacidade no Brasil",
+        "texto": "Na obra \"1984\", de George Orwell, o Grande Irmão vigia cada ação dos cidadãos. No Brasil, o monitoramento por câmeras e plataformas digitais levanta preocupações sobre a privacidade. Isso decorre da coleta massiva de dados pessoais e da pouca fiscalização sobre quem os utiliza.",
+        "destaque": "Na obra \"1984\", de George Orwell, o Grande Irmão vigia cada ação dos cidadãos.",
+        "rascunho": true
+      }
     },
     {
       "id": "fahrenheit-451",
@@ -221,8 +509,23 @@
       "categoria": "obra-estrangeira",
       "resumo": "Censura, apagamento do conhecimento e perigo da alienação coletiva.",
       "comoUsar": "Temas de censura, educação, leitura e acesso ao conhecimento.",
-      "temas": ["censura", "educação", "conhecimento", "informação"],
-      "uso": ["introducao", "d2"]
+      "temas": [
+        "censura",
+        "educação",
+        "conhecimento",
+        "informação"
+      ],
+      "uso": [
+        "introducao",
+        "d2"
+      ],
+      "exemploDeUso": {
+        "tipo": "introducao",
+        "tema": "Baixo acesso à leitura e ao conhecimento no Brasil",
+        "texto": "Em \"Fahrenheit 451\", de Ray Bradbury, os livros são queimados e a população se distrai com telas. No Brasil, a baixa adesão à leitura reflete um problema ligado ao acesso ao conhecimento. Isso se deve à escassez de bibliotecas e ao predomínio de conteúdos rápidos que afastam os jovens dos livros.",
+        "destaque": "Em \"Fahrenheit 451\", de Ray Bradbury, os livros são queimados e a população se distrai com telas.",
+        "rascunho": true
+      }
     },
     {
       "id": "a-metamorfose",
@@ -231,8 +534,23 @@
       "categoria": "obra-estrangeira",
       "resumo": "Desumanização das relações, utilidade produtiva e exclusão do diferente.",
       "comoUsar": "Temas de trabalho, saúde mental, inclusão e relações familiares.",
-      "temas": ["trabalho", "saúde mental", "inclusão", "família"],
-      "uso": ["introducao", "d2"]
+      "temas": [
+        "trabalho",
+        "saúde mental",
+        "inclusão",
+        "família"
+      ],
+      "uso": [
+        "introducao",
+        "d2"
+      ],
+      "exemploDeUso": {
+        "tipo": "introducao",
+        "tema": "Saúde mental e pressão por produtividade no trabalho no Brasil",
+        "texto": "Em \"A Metamorfose\", de Franz Kafka, Gregor Samsa acorda transformado em inseto e é rejeitado pela família quando deixa de ser produtivo. No Brasil, a pressão por produtividade também adoece trabalhadores e os isola. Isso decorre da cultura de sobrecarga no ambiente profissional e da falta de apoio à saúde mental.",
+        "destaque": "Em \"A Metamorfose\", de Franz Kafka, Gregor Samsa acorda transformado em inseto e é rejeitado pela família quando deixa de ser produtivo.",
+        "rascunho": true
+      }
     },
     {
       "id": "revolucao-industrial",
@@ -240,8 +558,23 @@
       "categoria": "fato-historico",
       "resumo": "Início da desigualdade social moderna, exploração do trabalho e impacto ambiental.",
       "comoUsar": "Dado/fato histórico para temas de trabalho, tecnologia e meio ambiente.",
-      "temas": ["trabalho", "tecnologia", "meio ambiente", "economia"],
-      "uso": ["d1", "introducao"]
+      "temas": [
+        "trabalho",
+        "tecnologia",
+        "meio ambiente",
+        "economia"
+      ],
+      "uso": [
+        "d1",
+        "introducao"
+      ],
+      "exemploDeUso": {
+        "tipo": "d1",
+        "tema": "Precarização do trabalho no Brasil",
+        "texto": "Primeiramente, a Revolução Industrial, iniciada na Inglaterra no século XVIII, transformou o trabalho ao reunir operários em fábricas com jornadas extensas e pouca proteção. Esse processo ajuda a explicar por que, no Brasil, a precarização do trabalho ainda se manifesta na informalidade e na dificuldade de fiscalizar as condições dos empregos. Dessa maneira, a lógica de produzir mais com menos direitos persiste e prejudica a saúde e a dignidade do trabalhador.",
+        "destaque": "Primeiramente, a Revolução Industrial, iniciada na Inglaterra no século XVIII, transformou o trabalho ao reunir operários em fábricas com jornadas extensas e pouca proteção.",
+        "rascunho": true
+      }
     },
     {
       "id": "ditadura-militar",
@@ -249,8 +582,23 @@
       "categoria": "fato-historico",
       "resumo": "Censura, repressão e supressão de direitos civis e da liberdade de expressão.",
       "comoUsar": "Temas de democracia, censura, direitos e liberdade de expressão.",
-      "temas": ["democracia", "censura", "direitos", "liberdade"],
-      "uso": ["d1", "introducao"]
+      "temas": [
+        "democracia",
+        "censura",
+        "direitos",
+        "liberdade"
+      ],
+      "uso": [
+        "d1",
+        "introducao"
+      ],
+      "exemploDeUso": {
+        "tipo": "d1",
+        "tema": "Liberdade de expressão e democracia no Brasil",
+        "texto": "Primeiramente, a Ditadura Militar brasileira (1964–1985) foi marcada pela censura a jornais, músicas e artistas, o que restringiu a liberdade de expressão. Esse fato histórico mostra como a limitação do debate público enfraquece a democracia. Atualmente, ainda há ameaças à livre circulação de ideias, seja por intimidação, seja pela desinformação, o que reforça a importância de proteger esse direito.",
+        "destaque": "Primeiramente, a Ditadura Militar brasileira (1964–1985) foi marcada pela censura a jornais, músicas e artistas, o que restringiu a liberdade de expressão.",
+        "rascunho": true
+      }
     },
     {
       "id": "constituicao-1988",
@@ -258,8 +606,23 @@
       "categoria": "fato-historico",
       "resumo": "Marco de garantia de direitos sociais, cidadania e liberdades fundamentais no Brasil.",
       "comoUsar": "Fundamentar direitos (educação, saúde, cultura) como garantia legal.",
-      "temas": ["direitos", "cidadania", "saúde", "educação", "cultura"],
-      "uso": ["d1"]
+      "temas": [
+        "direitos",
+        "cidadania",
+        "saúde",
+        "educação",
+        "cultura"
+      ],
+      "uso": [
+        "d1"
+      ],
+      "exemploDeUso": {
+        "tipo": "d1",
+        "tema": "Desafios do acesso à saúde pública no Brasil",
+        "texto": "Primeiramente, a Constituição de 1988, conhecida como \"Constituição Cidadã\", estabeleceu a saúde como direito de todos e dever do Estado e criou o Sistema Único de Saúde. Esse avanço garantiu, no papel, o atendimento universal à população. Contudo, na prática, desafios como a desigualdade regional e a falta de investimento ainda dificultam que esse direito seja plenamente efetivado.",
+        "destaque": "Primeiramente, a Constituição de 1988, conhecida como \"Constituição Cidadã\", estabeleceu a saúde como direito de todos e dever do Estado e criou o Sistema Único de Saúde.",
+        "rascunho": true
+      }
     },
     {
       "id": "iluminismo",
@@ -267,8 +630,23 @@
       "categoria": "fato-historico",
       "resumo": "Valorização da razão, dos direitos humanos e do pensamento crítico.",
       "comoUsar": "Temas de educação, ciência, democracia e cidadania.",
-      "temas": ["educação", "razão", "democracia", "ciência"],
-      "uso": ["d1", "introducao"]
+      "temas": [
+        "educação",
+        "razão",
+        "democracia",
+        "ciência"
+      ],
+      "uso": [
+        "d1",
+        "introducao"
+      ],
+      "exemploDeUso": {
+        "tipo": "d1",
+        "tema": "Desigualdade no acesso à educação de qualidade no Brasil",
+        "texto": "Primeiramente, o Iluminismo, movimento do século XVIII, defendeu a razão e a educação como caminhos para libertar o indivíduo da ignorância e da dominação. Essa ideia dialoga com o Brasil atual, em que a desigualdade no acesso à educação de qualidade limita a autonomia de muitos cidadãos. Assim, sem investimento em ensino, os ideais de cidadania e de pensamento crítico seguem distantes de parte da população.",
+        "destaque": "Primeiramente, o Iluminismo, movimento do século XVIII, defendeu a razão e a educação como caminhos para libertar o indivíduo da ignorância e da dominação.",
+        "rascunho": true
+      }
     },
     {
       "id": "guerra-fria",
@@ -276,8 +654,21 @@
       "categoria": "fato-historico",
       "resumo": "Disputa ideológica, corrida tecnológica e manipulação da informação.",
       "comoUsar": "Temas de geopolítica, tecnologia e propaganda/informação.",
-      "temas": ["geopolítica", "tecnologia", "informação"],
-      "uso": ["d1"]
+      "temas": [
+        "geopolítica",
+        "tecnologia",
+        "informação"
+      ],
+      "uso": [
+        "d1"
+      ],
+      "exemploDeUso": {
+        "tipo": "d1",
+        "tema": "Desinformação e manipulação de narrativas no Brasil",
+        "texto": "Primeiramente, durante a Guerra Fria, Estados Unidos e União Soviética disputaram influência também por meio da propaganda, usando a informação como arma política. Esse episódio mostra que manipular narrativas não é novidade e ajuda a compreender a desinformação atual. No Brasil, as redes sociais ampliam esse fenômeno, pois permitem que conteúdos enganosos alcancem muitas pessoas em pouco tempo.",
+        "destaque": "Primeiramente, durante a Guerra Fria, Estados Unidos e União Soviética disputaram influência também por meio da propaganda, usando a informação como arma política.",
+        "rascunho": true
+      }
     },
     {
       "id": "era-vargas",
@@ -285,8 +676,21 @@
       "categoria": "fato-historico",
       "resumo": "Consolidação das leis trabalhistas e do papel do Estado na economia.",
       "comoUsar": "Temas de trabalho, direitos trabalhistas e papel do Estado.",
-      "temas": ["trabalho", "direitos", "Estado"],
-      "uso": ["d1"]
+      "temas": [
+        "trabalho",
+        "direitos",
+        "Estado"
+      ],
+      "uso": [
+        "d1"
+      ],
+      "exemploDeUso": {
+        "tipo": "d1",
+        "tema": "Informalidade e direitos trabalhistas no Brasil",
+        "texto": "Primeiramente, durante a Era Vargas, foi criada a Consolidação das Leis do Trabalho (CLT), em 1943, que passou a assegurar direitos como a jornada regulada e as férias remuneradas. Esse marco mostra o papel do Estado na proteção de quem trabalha. Atualmente, porém, a informalidade deixa parte dos brasileiros sem acesso a essas garantias, o que revela a necessidade de ampliar a fiscalização.",
+        "destaque": "Primeiramente, durante a Era Vargas, foi criada a Consolidação das Leis do Trabalho (CLT), em 1943, que passou a assegurar direitos como a jornada regulada e as férias remuneradas.",
+        "rascunho": true
+      }
     },
     {
       "id": "holocausto",
@@ -294,8 +698,22 @@
       "categoria": "fato-historico",
       "resumo": "Consequência extrema da intolerância, do preconceito e da desumanização.",
       "comoUsar": "Temas de intolerância, direitos humanos e discurso de ódio.",
-      "temas": ["intolerância", "direitos humanos", "preconceito"],
-      "uso": ["d1", "introducao"]
+      "temas": [
+        "intolerância",
+        "direitos humanos",
+        "preconceito"
+      ],
+      "uso": [
+        "d1",
+        "introducao"
+      ],
+      "exemploDeUso": {
+        "tipo": "d1",
+        "tema": "Intolerância e discriminação contra minorias no Brasil",
+        "texto": "Primeiramente, o Holocausto, genocídio promovido pelo regime nazista durante a Segunda Guerra Mundial, é um exemplo extremo do que a intolerância e o preconceito podem causar. Esse fato histórico alerta para os riscos de discursos que desumanizam grupos inteiros. No Brasil, atitudes de discriminação contra minorias ainda ocorrem e exigem combate constante, para que a sociedade não repita erros do passado.",
+        "destaque": "Primeiramente, o Holocausto, genocídio promovido pelo regime nazista durante a Segunda Guerra Mundial, é um exemplo extremo do que a intolerância e o preconceito podem causar.",
+        "rascunho": true
+      }
     },
     {
       "id": "kant",
@@ -303,8 +721,21 @@
       "categoria": "filosofia",
       "resumo": "'O homem é aquilo que a educação faz dele' — a educação como formadora do sujeito.",
       "comoUsar": "Citação filosófica (D2) para temas de educação e formação.",
-      "temas": ["educação", "formação", "cidadania"],
-      "uso": ["d2"]
+      "temas": [
+        "educação",
+        "formação",
+        "cidadania"
+      ],
+      "uso": [
+        "d2"
+      ],
+      "exemploDeUso": {
+        "tipo": "d2",
+        "tema": "Desafios da educação pública no Brasil",
+        "texto": "Em segundo lugar, o filósofo Immanuel Kant afirma que o ser humano só se torna humano por meio da educação. Sob essa ótica, a formação escolar é essencial para preparar o cidadão para decidir por si mesmo. No Brasil, porém, a desigualdade na qualidade do ensino compromete essa formação, o que reduz a autonomia de muitos jovens.",
+        "destaque": "Em segundo lugar, o filósofo Immanuel Kant afirma que o ser humano só se torna humano por meio da educação.",
+        "rascunho": true
+      }
     },
     {
       "id": "sartre",
@@ -312,8 +743,21 @@
       "categoria": "filosofia",
       "resumo": "Existencialismo: 'o homem está condenado a ser livre' e é responsável por suas escolhas.",
       "comoUsar": "Citação filosófica (D2) para temas de liberdade, responsabilidade e reconhecimento.",
-      "temas": ["liberdade", "responsabilidade", "inclusão"],
-      "uso": ["d2"]
+      "temas": [
+        "liberdade",
+        "responsabilidade",
+        "inclusão"
+      ],
+      "uso": [
+        "d2"
+      ],
+      "exemploDeUso": {
+        "tipo": "d2",
+        "tema": "Inclusão e responsabilidade coletiva no Brasil",
+        "texto": "Ademais, o filósofo Jean-Paul Sartre defende que o ser humano está \"condenado a ser livre\" e, por isso, é responsável por suas escolhas. Sob essa ótica, tanto indivíduos quanto instituições respondem pelo que fazem ou deixam de fazer. No Brasil, a omissão diante da exclusão de grupos vulneráveis revela uma falha de responsabilidade, que precisa ser combatida com ações concretas.",
+        "destaque": "Ademais, o filósofo Jean-Paul Sartre defende que o ser humano está \"condenado a ser livre\" e, por isso, é responsável por suas escolhas.",
+        "rascunho": true
+      }
     },
     {
       "id": "voltaire",
@@ -321,8 +765,22 @@
       "categoria": "filosofia",
       "resumo": "Defesa da liberdade de expressão e da tolerância às opiniões divergentes.",
       "comoUsar": "Citação filosófica (D2) para temas de liberdade de expressão e tolerância.",
-      "temas": ["liberdade", "expressão", "tolerância", "informação"],
-      "uso": ["d2"]
+      "temas": [
+        "liberdade",
+        "expressão",
+        "tolerância",
+        "informação"
+      ],
+      "uso": [
+        "d2"
+      ],
+      "exemploDeUso": {
+        "tipo": "d2",
+        "tema": "Intolerância e liberdade de expressão no Brasil",
+        "texto": "Ademais, o filósofo iluminista Voltaire defendeu a tolerância e a liberdade de pensamento como pilares de uma sociedade justa. Sob essa ótica, discordar de uma opinião não justifica silenciar ou agredir o outro. No Brasil, a intolerância em debates públicos e nas redes sociais mostra que esse princípio ainda precisa ser valorizado.",
+        "destaque": "Ademais, o filósofo iluminista Voltaire defendeu a tolerância e a liberdade de pensamento como pilares de uma sociedade justa.",
+        "rascunho": true
+      }
     },
     {
       "id": "beauvoir",
@@ -330,8 +788,22 @@
       "categoria": "filosofia",
       "resumo": "'Ninguém nasce mulher, torna-se mulher' — gênero como construção social.",
       "comoUsar": "Citação filosófica (D2) para temas de feminismo, gênero e trabalho de cuidado.",
-      "temas": ["feminismo", "gênero", "mulher", "igualdade"],
-      "uso": ["d2"]
+      "temas": [
+        "feminismo",
+        "gênero",
+        "mulher",
+        "igualdade"
+      ],
+      "uso": [
+        "d2"
+      ],
+      "exemploDeUso": {
+        "tipo": "d2",
+        "tema": "Desigualdade de gênero e violência contra a mulher no Brasil",
+        "texto": "Em segundo lugar, a filósofa Simone de Beauvoir afirma que \"não se nasce mulher, torna-se mulher\", ou seja, os papéis de gênero são construídos socialmente. Sob essa perspectiva, as desigualdades vividas pelas mulheres não são naturais, mas resultam de normas culturais. No Brasil, essa construção se reflete na desvalorização feminina no trabalho e na violência de gênero, o que exige mudanças culturais e educativas.",
+        "destaque": "Em segundo lugar, a filósofa Simone de Beauvoir afirma que \"não se nasce mulher, torna-se mulher\", ou seja, os papéis de gênero são construídos socialmente.",
+        "rascunho": true
+      }
     },
     {
       "id": "rousseau",
@@ -339,8 +811,21 @@
       "categoria": "filosofia",
       "resumo": "Contrato social: o homem nasce bom e a sociedade o corrompe; pacto coletivo.",
       "comoUsar": "Citação filosófica (D2) para temas de cidadania, Estado e vida em sociedade.",
-      "temas": ["cidadania", "Estado", "sociedade"],
-      "uso": ["d2"]
+      "temas": [
+        "cidadania",
+        "Estado",
+        "sociedade"
+      ],
+      "uso": [
+        "d2"
+      ],
+      "exemploDeUso": {
+        "tipo": "d2",
+        "tema": "Efetivação de direitos básicos no Brasil",
+        "texto": "Ademais, o filósofo Jean-Jacques Rousseau, em \"O Contrato Social\", defende que o poder legítimo nasce de um pacto entre os cidadãos e deve garantir o bem comum. Sob essa ótica, o Estado tem o dever de proteger os direitos de todos. No Brasil, quando serviços básicos não chegam à população, esse pacto é quebrado, o que enfraquece a confiança nas instituições.",
+        "destaque": "Ademais, o filósofo Jean-Jacques Rousseau, em \"O Contrato Social\", defende que o poder legítimo nasce de um pacto entre os cidadãos e deve garantir o bem comum.",
+        "rascunho": true
+      }
     },
     {
       "id": "hobbes",
@@ -348,8 +833,21 @@
       "categoria": "filosofia",
       "resumo": "Contratualismo: 'o homem é o lobo do homem'; necessidade do Estado para a ordem.",
       "comoUsar": "Citação filosófica (D2) para temas de segurança, Estado e violência.",
-      "temas": ["Estado", "segurança", "violência"],
-      "uso": ["d2"]
+      "temas": [
+        "Estado",
+        "segurança",
+        "violência"
+      ],
+      "uso": [
+        "d2"
+      ],
+      "exemploDeUso": {
+        "tipo": "d2",
+        "tema": "Violência e segurança pública no Brasil",
+        "texto": "Ademais, o filósofo Thomas Hobbes, em \"Leviatã\", sustenta que, sem um Estado capaz de garantir a ordem, prevalece o \"estado de natureza\", marcado pelo medo e pela violência. Sob essa ótica, cabe ao poder público assegurar a segurança dos cidadãos. No Brasil, onde a violência atinge sobretudo regiões negligenciadas, a ausência estatal reforça esse ciclo de insegurança.",
+        "destaque": "Ademais, o filósofo Thomas Hobbes, em \"Leviatã\", sustenta que, sem um Estado capaz de garantir a ordem, prevalece o \"estado de natureza\", marcado pelo medo e pela violência.",
+        "rascunho": true
+      }
     },
     {
       "id": "platao",
@@ -357,8 +855,21 @@
       "categoria": "filosofia",
       "resumo": "Ignorância x conhecimento; a educação como caminho para enxergar a verdade.",
       "comoUsar": "Citação filosófica (D2) para temas de educação, acesso ao conhecimento e alienação.",
-      "temas": ["educação", "conhecimento", "informação"],
-      "uso": ["d2"]
+      "temas": [
+        "educação",
+        "conhecimento",
+        "informação"
+      ],
+      "uso": [
+        "d2"
+      ],
+      "exemploDeUso": {
+        "tipo": "d2",
+        "tema": "Combate à desinformação no Brasil",
+        "texto": "Em segundo lugar, o filósofo Platão, no Mito da Caverna, descreve prisioneiros que tomam sombras na parede por realidade até que um deles sai e conhece o mundo verdadeiro. Sob essa ótica, a educação e o acesso a informação confiável libertam o indivíduo da ilusão. No Brasil, a desinformação nas redes mantém muitos cidadãos presos a \"sombras\", o que exige investimento em educação crítica.",
+        "destaque": "Em segundo lugar, o filósofo Platão, no Mito da Caverna, descreve prisioneiros que tomam sombras na parede por realidade até que um deles sai e conhece o mundo verdadeiro.",
+        "rascunho": true
+      }
     },
     {
       "id": "bauman",
@@ -366,8 +877,22 @@
       "categoria": "filosofia",
       "resumo": "Relações e consumo tornam-se passageiros; 'consumidores falhos' excluídos do mercado.",
       "comoUsar": "Citação filosófica/sociológica (D2) para consumo, exclusão e descartabilidade.",
-      "temas": ["consumo", "exclusão", "desigualdade", "cultura"],
-      "uso": ["d2"]
+      "temas": [
+        "consumo",
+        "exclusão",
+        "desigualdade",
+        "cultura"
+      ],
+      "uso": [
+        "d2"
+      ],
+      "exemploDeUso": {
+        "tipo": "d2",
+        "tema": "Consumismo e relações superficiais na era digital",
+        "texto": "Ademais, o sociólogo Zygmunt Bauman, ao formular o conceito de \"modernidade líquida\", descreve uma sociedade em que vínculos e valores se tornam passageiros, como tudo o que é consumido. Sob essa ótica, as relações passam a ser descartáveis. No Brasil, essa lógica se manifesta no consumismo e nas relações superficiais nas redes sociais, o que contribui para o isolamento.",
+        "destaque": "Ademais, o sociólogo Zygmunt Bauman, ao formular o conceito de \"modernidade líquida\", descreve uma sociedade em que vínculos e valores se tornam passageiros, como tudo o que é consumido.",
+        "rascunho": true
+      }
     },
     {
       "id": "arendt",
@@ -375,8 +900,21 @@
       "categoria": "filosofia",
       "resumo": "A condução acrítica e a omissão que normalizam injustiças e violências.",
       "comoUsar": "Citação filosófica (D2) para temas de intolerância, omissão e responsabilidade social.",
-      "temas": ["intolerância", "responsabilidade", "direitos humanos"],
-      "uso": ["d2"]
+      "temas": [
+        "intolerância",
+        "responsabilidade",
+        "direitos humanos"
+      ],
+      "uso": [
+        "d2"
+      ],
+      "exemploDeUso": {
+        "tipo": "d2",
+        "tema": "Discurso de ódio e intolerância no Brasil",
+        "texto": "Em segundo lugar, a filósofa Hannah Arendt, ao formular o conceito de \"banalidade do mal\", mostra que atrocidades podem ser cometidas por pessoas comuns que deixam de refletir sobre seus atos. Sob essa ótica, a omissão diante da injustiça também contribui para a violência. No Brasil, a naturalização de discursos de ódio indica que a falta de reflexão coletiva ainda alimenta a intolerância.",
+        "destaque": "Em segundo lugar, a filósofa Hannah Arendt, ao formular o conceito de \"banalidade do mal\", mostra que atrocidades podem ser cometidas por pessoas comuns que deixam de refletir sobre seus atos.",
+        "rascunho": true
+      }
     },
     {
       "id": "durkheim",
@@ -384,8 +922,22 @@
       "categoria": "sociologia",
       "resumo": "Comportamentos são moldados por instituições sociais, não pela natureza.",
       "comoUsar": "Citação sociológica (D2) para temas de educação, família e papéis sociais.",
-      "temas": ["educação", "família", "sociedade", "mulher"],
-      "uso": ["d2"]
+      "temas": [
+        "educação",
+        "família",
+        "sociedade",
+        "mulher"
+      ],
+      "uso": [
+        "d2"
+      ],
+      "exemploDeUso": {
+        "tipo": "d2",
+        "tema": "Formação cidadã dos jovens brasileiros",
+        "texto": "Ademais, o sociólogo Émile Durkheim defende que a educação é um fato social que transmite às novas gerações os valores e as normas da sociedade. Sob essa ótica, a escola e a família têm papel decisivo na formação cidadã. No Brasil, quando essas instituições não conseguem cumprir essa função, cresce o risco de jovens se afastarem de valores como o respeito e a cooperação.",
+        "destaque": "Ademais, o sociólogo Émile Durkheim defende que a educação é um fato social que transmite às novas gerações os valores e as normas da sociedade.",
+        "rascunho": true
+      }
     },
     {
       "id": "foucault",
@@ -393,8 +945,22 @@
       "categoria": "sociologia",
       "resumo": "Instituições controlam corpos e condutas por vigilância e normas.",
       "comoUsar": "Citação sociológica (D2) para temas de vigilância, punição e controle social.",
-      "temas": ["vigilância", "punição", "Estado", "privacidade"],
-      "uso": ["d2"]
+      "temas": [
+        "vigilância",
+        "punição",
+        "Estado",
+        "privacidade"
+      ],
+      "uso": [
+        "d2"
+      ],
+      "exemploDeUso": {
+        "tipo": "d2",
+        "tema": "Vigilância e privacidade na era digital",
+        "texto": "Em segundo lugar, o filósofo Michel Foucault, em \"Vigiar e Punir\", analisa o panóptico, estrutura em que a possibilidade de ser observado leva o indivíduo a se autocontrolar. Sob essa ótica, a vigilância constante funciona como forma de poder. No Brasil, o monitoramento digital e as câmeras em espaços públicos reproduzem essa lógica, o que exige debate sobre limites e transparência.",
+        "destaque": "Em segundo lugar, o filósofo Michel Foucault, em \"Vigiar e Punir\", analisa o panóptico, estrutura em que a possibilidade de ser observado leva o indivíduo a se autocontrolar.",
+        "rascunho": true
+      }
     },
     {
       "id": "weber",
@@ -402,8 +968,21 @@
       "categoria": "sociologia",
       "resumo": "A ação social e a racionalização burocrática que ordenam as instituições modernas.",
       "comoUsar": "Citação sociológica (D2) para temas de Estado, instituições e serviços públicos.",
-      "temas": ["Estado", "instituições", "burocracia"],
-      "uso": ["d2"]
+      "temas": [
+        "Estado",
+        "instituições",
+        "burocracia"
+      ],
+      "uso": [
+        "d2"
+      ],
+      "exemploDeUso": {
+        "tipo": "d2",
+        "tema": "Burocracia e acesso a serviços públicos no Brasil",
+        "texto": "Ademais, o sociólogo Max Weber analisa a burocracia como uma forma de organização baseada em regras e procedimentos impessoais, criada para dar eficiência ao Estado. Sob essa ótica, a burocracia deveria facilitar o serviço público. No Brasil, porém, o excesso de procedimentos dificulta o acesso dos cidadãos a direitos, o que revela a necessidade de simplificar processos.",
+        "destaque": "Ademais, o sociólogo Max Weber analisa a burocracia como uma forma de organização baseada em regras e procedimentos impessoais, criada para dar eficiência ao Estado.",
+        "rascunho": true
+      }
     },
     {
       "id": "bourdieu",
@@ -411,8 +990,22 @@
       "categoria": "sociologia",
       "resumo": "O acesso a bens culturais é condicionado pelas desigualdades sociais (capital cultural, violência simbólica).",
       "comoUsar": "Citação sociológica (D2) para cultura, educação e desigualdade de acesso.",
-      "temas": ["cultura", "educação", "desigualdade", "acesso"],
-      "uso": ["d2"]
+      "temas": [
+        "cultura",
+        "educação",
+        "desigualdade",
+        "acesso"
+      ],
+      "uso": [
+        "d2"
+      ],
+      "exemploDeUso": {
+        "tipo": "d2",
+        "tema": "Desigualdade de oportunidades educacionais no Brasil",
+        "texto": "Em segundo lugar, o sociólogo Pierre Bourdieu formulou o conceito de \"capital cultural\", segundo o qual bens como o acesso a livros, cursos e experiências culturais influenciam o desempenho escolar. Sob essa ótica, a escola tende a favorecer quem já possui esse capital. No Brasil, jovens de baixa renda têm menos acesso a esses recursos, o que perpetua desigualdades educacionais.",
+        "destaque": "Em segundo lugar, o sociólogo Pierre Bourdieu formulou o conceito de \"capital cultural\", segundo o qual bens como o acesso a livros, cursos e experiências culturais influenciam o desempenho escolar.",
+        "rascunho": true
+      }
     },
     {
       "id": "marx",
@@ -420,8 +1013,22 @@
       "categoria": "sociologia",
       "resumo": "A história das sociedades é a história da luta entre classes sociais.",
       "comoUsar": "Citação sociológica (D2) para desigualdade, trabalho e economia.",
-      "temas": ["desigualdade", "trabalho", "economia", "classe social"],
-      "uso": ["d2"]
+      "temas": [
+        "desigualdade",
+        "trabalho",
+        "economia",
+        "classe social"
+      ],
+      "uso": [
+        "d2"
+      ],
+      "exemploDeUso": {
+        "tipo": "d2",
+        "tema": "Concentração de renda e precarização do trabalho no Brasil",
+        "texto": "Ademais, o filósofo Karl Marx analisa a sociedade capitalista pela luta de classes, em que quem detém os meios de produção se beneficia do trabalho de quem vende sua força de trabalho. Sob essa ótica, a desigualdade é construída pela organização econômica. No Brasil, a concentração de renda e a precarização do trabalho refletem esse conflito de interesses.",
+        "destaque": "Ademais, o filósofo Karl Marx analisa a sociedade capitalista pela luta de classes, em que quem detém os meios de produção se beneficia do trabalho de quem vende sua força de trabalho.",
+        "rascunho": true
+      }
     },
     {
       "id": "florestan",
@@ -429,8 +1036,22 @@
       "categoria": "sociologia",
       "resumo": "Análise das desigualdades e do racismo estruturais na formação da sociedade brasileira.",
       "comoUsar": "Citação sociológica (D2) para racismo, desigualdade e cidadania no Brasil.",
-      "temas": ["racismo", "desigualdade", "Brasil", "cidadania"],
-      "uso": ["d2"]
+      "temas": [
+        "racismo",
+        "desigualdade",
+        "Brasil",
+        "cidadania"
+      ],
+      "uso": [
+        "d2"
+      ],
+      "exemploDeUso": {
+        "tipo": "d2",
+        "tema": "Racismo estrutural no Brasil",
+        "texto": "Em segundo lugar, o sociólogo Florestan Fernandes, ao estudar a integração do negro na sociedade brasileira, mostrou que a abolição não garantiu inclusão e que o mito da democracia racial esconde o preconceito. Sob essa ótica, o racismo é estrutural e persiste nas instituições. No Brasil, as desigualdades de renda, emprego e educação entre negros e brancos comprovam essa realidade.",
+        "destaque": "Em segundo lugar, o sociólogo Florestan Fernandes, ao estudar a integração do negro na sociedade brasileira, mostrou que a abolição não garantiu inclusão e que o mito da democracia racial esconde o preconceito.",
+        "rascunho": true
+      }
     },
     {
       "id": "ibge",
@@ -438,8 +1059,23 @@
       "categoria": "dado",
       "resumo": "Fonte oficial de dados sobre demografia, economia, educação, trabalho e desigualdade.",
       "comoUsar": "Citação científica (D1) com dado concreto; sempre confira o número antes de usar.",
-      "temas": ["desigualdade", "trabalho", "educação", "economia", "mulher"],
-      "uso": ["d1"]
+      "temas": [
+        "desigualdade",
+        "trabalho",
+        "educação",
+        "economia",
+        "mulher"
+      ],
+      "uso": [
+        "d1"
+      ],
+      "exemploDeUso": {
+        "tipo": "d1",
+        "tema": "Desigualdade de renda no mercado de trabalho brasileiro",
+        "texto": "Primeiramente, pesquisas do Instituto Brasileiro de Geografia e Estatística (IBGE) revelam que a renda média de pessoas negras e de mulheres é inferior à de homens brancos no Brasil. Esse dado mostra que a desigualdade não afeta todos da mesma forma e que o acesso a melhores empregos ainda depende de fatores como raça e gênero. Dessa maneira, sem políticas de inclusão no mercado de trabalho, a desigualdade tende a se perpetuar.",
+        "destaque": "Primeiramente, pesquisas do Instituto Brasileiro de Geografia e Estatística (IBGE) revelam que a renda média de pessoas negras e de mulheres é inferior à de homens brancos no Brasil.",
+        "rascunho": true
+      }
     },
     {
       "id": "ipea",
@@ -447,8 +1083,22 @@
       "categoria": "dado",
       "resumo": "Pesquisa aplicada sobre políticas públicas, desenvolvimento social e economia.",
       "comoUsar": "Citação científica (D1) para políticas públicas, segurança e desigualdade.",
-      "temas": ["políticas públicas", "segurança", "desigualdade", "economia"],
-      "uso": ["d1"]
+      "temas": [
+        "políticas públicas",
+        "segurança",
+        "desigualdade",
+        "economia"
+      ],
+      "uso": [
+        "d1"
+      ],
+      "exemploDeUso": {
+        "tipo": "d1",
+        "tema": "Políticas públicas de combate à desigualdade no Brasil",
+        "texto": "Primeiramente, estudos do Instituto de Pesquisa Econômica Aplicada (Ipea) indicam que políticas públicas de transferência de renda ajudam a reduzir a pobreza e a desigualdade no Brasil. Esse dado mostra que a atuação do Estado é decisiva para ampliar oportunidades. Contudo, a descontinuidade de programas e a má focalização de recursos ainda limitam esse efeito, o que mantém muitas famílias em situação de vulnerabilidade.",
+        "destaque": "Primeiramente, estudos do Instituto de Pesquisa Econômica Aplicada (Ipea) indicam que políticas públicas de transferência de renda ajudam a reduzir a pobreza e a desigualdade no Brasil.",
+        "rascunho": true
+      }
     },
     {
       "id": "oms-ms",
@@ -456,8 +1106,21 @@
       "categoria": "dado",
       "resumo": "Dados sobre saúde pública, doenças, vacinação e saúde mental.",
       "comoUsar": "Citação científica (D1) para temas de saúde física e mental.",
-      "temas": ["saúde", "saúde mental", "vacinação"],
-      "uso": ["d1"]
+      "temas": [
+        "saúde",
+        "saúde mental",
+        "vacinação"
+      ],
+      "uso": [
+        "d1"
+      ],
+      "exemploDeUso": {
+        "tipo": "d1",
+        "tema": "Saúde mental e acesso ao atendimento no Brasil",
+        "texto": "Primeiramente, a Organização Mundial da Saúde (OMS) reconhece a saúde mental como parte essencial do bem-estar e alerta para o aumento de transtornos como a ansiedade e a depressão no mundo. No Brasil, o Ministério da Saúde mantém a Rede de Atenção Psicossocial (RAPS), mas o acesso ao atendimento ainda é desigual. Assim, a falta de profissionais e de serviços em muitas regiões deixa parte da população sem cuidado adequado.",
+        "destaque": "Primeiramente, a Organização Mundial da Saúde (OMS) reconhece a saúde mental como parte essencial do bem-estar e alerta para o aumento de transtornos como a ansiedade e a depressão no mundo.",
+        "rascunho": true
+      }
     },
     {
       "id": "atlas-violencia",
@@ -465,8 +1128,21 @@
       "categoria": "dado",
       "resumo": "Dados e análises sobre violência e segurança pública no Brasil.",
       "comoUsar": "Citação científica (D1) para temas de violência, segurança e grupos vulneráveis.",
-      "temas": ["violência", "segurança", "direitos humanos"],
-      "uso": ["d1"]
+      "temas": [
+        "violência",
+        "segurança",
+        "direitos humanos"
+      ],
+      "uso": [
+        "d1"
+      ],
+      "exemploDeUso": {
+        "tipo": "d1",
+        "tema": "Violência contra a juventude negra no Brasil",
+        "texto": "Primeiramente, o Atlas da Violência, produzido pelo Ipea e pelo Fórum Brasileiro de Segurança Pública, aponta que os jovens, sobretudo os negros, estão entre as principais vítimas de homicídio no país. Esse dado revela que a violência não atinge a população de forma igual e se concentra em grupos vulneráveis. Dessa maneira, a falta de oportunidades e de proteção estatal contribui para perpetuar esse ciclo.",
+        "destaque": "Primeiramente, o Atlas da Violência, produzido pelo Ipea e pelo Fórum Brasileiro de Segurança Pública, aponta que os jovens, sobretudo os negros, estão entre as principais vítimas de homicídio no país.",
+        "rascunho": true
+      }
     },
     {
       "id": "cidadania",
@@ -474,8 +1150,22 @@
       "categoria": "conceito",
       "resumo": "Conjunto de direitos e deveres que garante a participação plena na sociedade.",
       "comoUsar": "Fundamentar a defesa de direitos e da participação social em qualquer tema social.",
-      "temas": ["direitos", "cidadania", "participação"],
-      "uso": ["d1", "d2"]
+      "temas": [
+        "direitos",
+        "cidadania",
+        "participação"
+      ],
+      "uso": [
+        "d1",
+        "d2"
+      ],
+      "exemploDeUso": {
+        "tipo": "d1",
+        "tema": "Exercício da cidadania no Brasil",
+        "texto": "Primeiramente, a cidadania, entendida como o conjunto de direitos civis, políticos e sociais garantidos a todos, é um princípio previsto na Constituição de 1988. Contudo, no Brasil, nem todos conseguem exercê-la plenamente, pois a falta de acesso a educação, saúde e moradia limita a participação social. Dessa forma, garantir direitos básicos é condição para que o cidadão possa participar das decisões coletivas.",
+        "destaque": "Primeiramente, a cidadania, entendida como o conjunto de direitos civis, políticos e sociais garantidos a todos, é um princípio previsto na Constituição de 1988.",
+        "rascunho": true
+      }
     },
     {
       "id": "sustentabilidade",
@@ -483,8 +1173,22 @@
       "categoria": "conceito",
       "resumo": "Equilíbrio entre desenvolvimento econômico, proteção ambiental e justiça social.",
       "comoUsar": "Temas de meio ambiente, consumo e desenvolvimento.",
-      "temas": ["meio ambiente", "consumo", "economia"],
-      "uso": ["d1", "d2"]
+      "temas": [
+        "meio ambiente",
+        "consumo",
+        "economia"
+      ],
+      "uso": [
+        "d1",
+        "d2"
+      ],
+      "exemploDeUso": {
+        "tipo": "d1",
+        "tema": "Degradação ambiental no Brasil",
+        "texto": "Primeiramente, o conceito de sustentabilidade, difundido pelo Relatório Brundtland, de 1987, propõe atender às necessidades do presente sem comprometer as das futuras gerações. No Brasil, o desmatamento e o descarte inadequado de resíduos mostram que esse princípio ainda não é plenamente seguido. Assim, é necessário aliar o desenvolvimento econômico à preservação dos recursos naturais.",
+        "destaque": "Primeiramente, o conceito de sustentabilidade, difundido pelo Relatório Brundtland, de 1987, propõe atender às necessidades do presente sem comprometer as das futuras gerações.",
+        "rascunho": true
+      }
     },
     {
       "id": "capitalismo-vigilancia",
@@ -492,8 +1196,23 @@
       "categoria": "conceito",
       "resumo": "Dados pessoais como mercadoria; monitoramento e lucro sobre o comportamento online.",
       "comoUsar": "Temas de privacidade, tecnologia, redes sociais e proteção de dados.",
-      "temas": ["privacidade", "tecnologia", "redes sociais", "informação"],
-      "uso": ["d1", "d2"]
+      "temas": [
+        "privacidade",
+        "tecnologia",
+        "redes sociais",
+        "informação"
+      ],
+      "uso": [
+        "d1",
+        "d2"
+      ],
+      "exemploDeUso": {
+        "tipo": "d1",
+        "tema": "Proteção de dados pessoais no Brasil",
+        "texto": "Primeiramente, a pesquisadora Shoshana Zuboff define como \"capitalismo de vigilância\" o modelo em que empresas de tecnologia coletam dados dos usuários para prever e influenciar comportamentos e lucrar com isso. No Brasil, esse modelo se manifesta na exposição de informações pessoais nas redes, mesmo com a Lei Geral de Proteção de Dados (LGPD). Dessa forma, fica evidente que a lei, sozinha, não basta sem fiscalização e educação digital.",
+        "destaque": "Primeiramente, a pesquisadora Shoshana Zuboff define como \"capitalismo de vigilância\" o modelo em que empresas de tecnologia coletam dados dos usuários para prever e influenciar comportamentos e lucrar com isso.",
+        "rascunho": true
+      }
     },
     {
       "id": "empatia",
@@ -501,8 +1220,22 @@
       "categoria": "conceito",
       "resumo": "Capacidade de se colocar no lugar do outro, base da convivência e do respeito.",
       "comoUsar": "Temas de inclusão, preconceito, saúde mental e direitos humanos.",
-      "temas": ["inclusão", "preconceito", "direitos humanos"],
-      "uso": ["d1", "d2"]
+      "temas": [
+        "inclusão",
+        "preconceito",
+        "direitos humanos"
+      ],
+      "uso": [
+        "d1",
+        "d2"
+      ],
+      "exemploDeUso": {
+        "tipo": "d1",
+        "tema": "Preconceito e inclusão de grupos minoritários no Brasil",
+        "texto": "Primeiramente, a empatia, capacidade de compreender o que o outro sente, é apontada pela psicologia social como fundamental para a convivência, pois reduz preconceitos e favorece o acolhimento. No Brasil, a falta dela se revela em atitudes de discriminação contra grupos minoritários, o que dificulta a inclusão. Dessa forma, trabalhar a empatia desde a escola é caminho para uma sociedade mais respeitosa.",
+        "destaque": "Primeiramente, a empatia, capacidade de compreender o que o outro sente, é apontada pela psicologia social como fundamental para a convivência, pois reduz preconceitos e favorece o acolhimento.",
+        "rascunho": true
+      }
     },
     {
       "id": "sicko",
@@ -511,8 +1244,24 @@
       "categoria": "filme",
       "resumo": "Documentário que expõe as falhas do sistema de saúde privado dos EUA e compara com sistemas públicos universais.",
       "comoUsar": "Abrir introdução sobre direito à saúde, SUS ou desigualdade no acesso a tratamento.",
-      "temas": ["saúde", "SUS", "desigualdade", "direito"],
-      "uso": ["introducao", "d1"]
+      "temas": [
+        "saúde",
+        "SUS",
+        "desigualdade",
+        "direito"
+      ],
+      "uso": [
+        "introducao",
+        "d1"
+      ],
+      "fonte": "complemento NotaCerta — revisar pela professora",
+      "exemploDeUso": {
+        "tipo": "introducao",
+        "tema": "Desafios do SUS no Brasil",
+        "texto": "No documentário \"Sicko\", de Michael Moore, norte-americanos relatam dificuldades de acesso a tratamento em um sistema de saúde baseado em planos privados. No Brasil, o Sistema Único de Saúde (SUS) garante atendimento universal, mas enfrenta desafios para atender toda a demanda. Isso decorre do subfinanciamento do sistema e das desigualdades regionais na oferta de serviços.",
+        "destaque": "No documentário \"Sicko\", de Michael Moore, norte-americanos relatam dificuldades de acesso a tratamento em um sistema de saúde baseado em planos privados.",
+        "rascunho": true
+      }
     },
     {
       "id": "a-peste",
@@ -521,8 +1270,24 @@
       "categoria": "obra-estrangeira",
       "resumo": "Romance em que uma cidade enfrenta uma epidemia e precisa agir coletivamente e com solidariedade.",
       "comoUsar": "Repertório sobre saúde pública, epidemias, vacinação e responsabilidade coletiva.",
-      "temas": ["saúde", "epidemia", "vacinação", "solidariedade"],
-      "uso": ["introducao", "d2"]
+      "temas": [
+        "saúde",
+        "epidemia",
+        "vacinação",
+        "solidariedade"
+      ],
+      "uso": [
+        "introducao",
+        "d2"
+      ],
+      "fonte": "complemento NotaCerta — revisar pela professora",
+      "exemploDeUso": {
+        "tipo": "introducao",
+        "tema": "Queda da cobertura vacinal no Brasil",
+        "texto": "No romance \"A Peste\", de Albert Camus, a população de Orã enfrenta uma epidemia e precisa se unir para combatê-la. No Brasil, a queda na adesão às vacinas lembra que enfrentar doenças depende de ação coletiva. Isso decorre da propagação de notícias falsas sobre imunizantes e da falta de campanhas de conscientização.",
+        "destaque": "No romance \"A Peste\", de Albert Camus, a população de Orã enfrenta uma epidemia e precisa se unir para combatê-la.",
+        "rascunho": true
+      }
     },
     {
       "id": "pni",
@@ -530,8 +1295,24 @@
       "categoria": "fato-historico",
       "resumo": "Criado em 1973, é referência mundial em vacinação gratuita e universal, ofertada pelo SUS.",
       "comoUsar": "Fato para D1: exemplo de política pública que funciona por meio do SUS.",
-      "temas": ["saúde", "SUS", "vacinação", "política pública"],
-      "uso": ["d1", "d2"]
+      "temas": [
+        "saúde",
+        "SUS",
+        "vacinação",
+        "política pública"
+      ],
+      "uso": [
+        "d1",
+        "d2"
+      ],
+      "fonte": "complemento NotaCerta — revisar pela professora",
+      "exemploDeUso": {
+        "tipo": "d1",
+        "tema": "Importância da vacinação no Brasil",
+        "texto": "Primeiramente, o Programa Nacional de Imunizações (PNI), criado em 1973, tornou-se referência ao oferecer vacinas gratuitamente pelo SUS e contribuiu para eliminar doenças como a poliomielite no país. Esse histórico mostra a eficácia da imunização em massa. Contudo, a queda recente na cobertura vacinal, alimentada pela desinformação, ameaça o retorno de doenças já controladas.",
+        "destaque": "Primeiramente, o Programa Nacional de Imunizações (PNI), criado em 1973, tornou-se referência ao oferecer vacinas gratuitamente pelo SUS e contribuiu para eliminar doenças como a poliomielite no país.",
+        "rascunho": true
+      }
     },
     {
       "id": "lei-organica-saude",
@@ -539,8 +1320,23 @@
       "categoria": "fato-historico",
       "resumo": "Regulamenta o SUS e define princípios como universalidade, integralidade e equidade.",
       "comoUsar": "Citação/fato para D1 em temas de saúde e direitos sociais.",
-      "temas": ["saúde", "SUS", "direito", "legislação"],
-      "uso": ["d1"]
+      "temas": [
+        "saúde",
+        "SUS",
+        "direito",
+        "legislação"
+      ],
+      "uso": [
+        "d1"
+      ],
+      "fonte": "complemento NotaCerta — revisar pela professora",
+      "exemploDeUso": {
+        "tipo": "d1",
+        "tema": "Efetivação do direito à saúde no Brasil",
+        "texto": "Primeiramente, a Lei Orgânica da Saúde (Lei nº 8.080/1990) regulamentou o Sistema Único de Saúde e estabeleceu princípios como universalidade, integralidade e equidade no atendimento. Esse marco legal garante, em teoria, assistência a todos. Entretanto, a escassez de recursos e as desigualdades regionais ainda dificultam que esse direito chegue de fato à população.",
+        "destaque": "Primeiramente, a Lei Orgânica da Saúde (Lei nº 8.080/1990) regulamentou o Sistema Único de Saúde e estabeleceu princípios como universalidade, integralidade e equidade no atendimento.",
+        "rascunho": true
+      }
     }
   ]
 }

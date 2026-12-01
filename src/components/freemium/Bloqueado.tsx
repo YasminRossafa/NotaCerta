@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Botao } from "@/components/ui/Botao";
 import { IconeCadeado } from "@/components/ui/Icones";
 import { cn } from "@/lib/cn";
+import { PRECO_FUNDADOR_FORMATADO } from "@/lib/freemium";
 
 /**
  * Envolve conteúdo do plano pago: mostra borrado, sem seleção, com cadeado e CTA (spec §13).
@@ -30,7 +31,7 @@ export function Bloqueado({
         </span>
         <p className="text-navy max-w-xs text-sm font-medium">{rotulo}</p>
         <Botao tamanho="sm" onClick={aoPedirUpgrade}>
-          Desbloquear com o Plano Fundador
+          Desbloqueie com o Plano Fundador por {PRECO_FUNDADOR_FORMATADO}
         </Botao>
       </div>
     </div>

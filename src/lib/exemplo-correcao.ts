@@ -38,6 +38,8 @@ export const EXEMPLO_CORRECAO: Correcao = {
       status: "adequado",
       apontamentos: [],
       reescrita: null,
+      repertorioUsadoId: null,
+      reescritaIndisponivel: false,
       checklistModelo: [
         { item: "Repertório sociocultural", ok: true },
         { item: "Tema citado por completo + Brasil", ok: true },
@@ -61,6 +63,8 @@ export const EXEMPLO_CORRECAO: Correcao = {
       ],
       reescrita:
         "Primeiramente, destaca-se a falta de acessibilidade nas instituições de ensino como um dos principais entraves à inclusão de surdos, uma vez que muitas escolas públicas não possuem intérpretes de Libras em tempo integral. Segundo dados do IBGE, apenas 1% das escolas brasileiras têm estrutura completa de acessibilidade, o que deixa os alunos surdos sem apoio pedagógico. Desse modo, a ausência de recursos inclusivos contribui para o sentimento de exclusão, levando ao abandono escolar.",
+      repertorioUsadoId: "ibge",
+      reescritaIndisponivel: false,
       checklistModelo: [
         { item: "Conectivo correto (D1: Primeiramente/Em primeiro lugar)", ok: true },
         { item: "Problemática retomada", ok: true },
@@ -90,6 +94,8 @@ export const EXEMPLO_CORRECAO: Correcao = {
       ],
       reescrita:
         "Em segundo lugar, observa-se o preconceito social como um fator que dificulta a integração de pessoas surdas no ambiente educacional, pois, historicamente, a sociedade marginaliza indivíduos com deficiência. Conforme defendeu Jean-Paul Sartre, o homem é condenado a ser livre, mas essa liberdade só é possível se houver reconhecimento mútuo. Logo, o preconceito impede a construção de uma convivência democrática, afetando o desempenho e a permanência dos alunos surdos nas escolas.",
+      repertorioUsadoId: null,
+      reescritaIndisponivel: false,
       checklistModelo: [
         { item: "Conectivo correto (D2: Em segundo lugar/Ademais)", ok: true },
         { item: "Problemática retomada", ok: true },
@@ -132,6 +138,8 @@ export const EXEMPLO_CORRECAO: Correcao = {
       ],
       reescrita:
         "Portanto, o Ministério da Educação (MEC) deve investir em infraestrutura inclusiva por meio da destinação de verba específica para a compra de equipamentos tecnológicos, com a finalidade de garantir a acessibilidade plena nas escolas. Em detalhe, é urgente que todas as instituições de ensino contratem intérpretes de Libras disponíveis em tempo integral. Dessa forma, casos como o de Helen Keller, do filme 'O Milagre de Anne Sullivan', não se repetirão na realidade brasileira.",
+      repertorioUsadoId: null,
+      reescritaIndisponivel: false,
       checklistModelo: [
         { item: "Conectivo conclusivo", ok: true },
         {

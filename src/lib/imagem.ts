@@ -1,11 +1,12 @@
 /**
- * Preparo da foto no cliente: redimensiona e comprime para JPEG antes de enviar,
- * mantendo o corpo da requisição pequeno (limite de 4,5 MB na Vercel).
+ * Preparo da foto no cliente: redimensiona (lado maior ≤ 1600px) e comprime para JPEG
+ * (~0,82) antes de enviar, visando < 1,5 MB — bem abaixo do limite de corpo de requisição
+ * da Vercel (~4,5 MB) mesmo com a expansão de ~33% do base64.
  */
 
-export const LADO_MAXIMO = 1800;
-export const QUALIDADE_JPEG = 0.85;
-export const TAMANHO_MAXIMO_BYTES = 3_500_000; // após compressão
+export const LADO_MAXIMO = 1600;
+export const QUALIDADE_JPEG = 0.82;
+export const TAMANHO_MAXIMO_BYTES = 1_500_000; // após compressão
 
 export type ImagemPreparada = {
   base64: string; // sem o prefixo data:
