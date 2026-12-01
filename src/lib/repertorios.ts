@@ -79,7 +79,8 @@ export type RepertorioPublico = Omit<Repertorio, "exemploDeUso"> & { temExemplo:
 /** O que o CartaoRepertorio precisa — serve tanto para o item completo quanto para o público. */
 export type ItemCartao = Omit<Repertorio, "exemploDeUso">;
 
-function normalizar(s: string): string {
+/** Minúsculas, sem acento — usado no filtro do /repertorios e na shortlist do corretor. */
+export function normalizar(s: string): string {
   return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 }
 
