@@ -430,6 +430,8 @@ function montarParagrafo(template: ParagrafoTemplate, nivel: 0 | 1 | 2): Paragra
     status: apontamentos.length > 0 ? "ajustes" : "adequado",
     apontamentos,
     reescrita: apontamentos.length > 0 ? template.reescrita : null,
+    repertorioUsadoId: null,
+    reescritaIndisponivel: false,
     checklistModelo: montarChecklist(
       template.tipo,
       aplicados.map((a) => a.tipo),
