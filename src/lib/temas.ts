@@ -1,7 +1,6 @@
 /**
  * Temas oficiais de redação do ENEM (para o SeletorTema).
  * `curto` é só rótulo de interface (cabe num chip); o valor enviado é sempre `tema`.
- * TODO(claudia): confirmar e acrescentar o tema de 2025 e temas de simulados do cursinho.
  */
 export const TEMAS_ENEM: { ano: string; tema: string; curto: string }[] = [
   {

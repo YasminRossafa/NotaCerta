@@ -18,7 +18,6 @@ const BENEFICIOS = [
 
 /**
  * Modal de upgrade (stub do plano pago, spec §13). Não há cobrança: captura e-mail + intenção.
- * TODO(claudia): pagamento — ligar o botão a um checkout real.
  */
 export function ModalUpgrade({
   aberto,

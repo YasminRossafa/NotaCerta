@@ -4,7 +4,7 @@ export const SITE = {
   descricao:
     "Corretor de redação ENEM gratuito com feedback pedagógico: nota estimada por competência, erros explicados com o motivo, reescrita que ensina e repertório curado por tema.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://notacerta.vercel.app",
-  contatoEmail: "contato@notacerta.com.br", // TODO(claudia): e-mail real de contato
+  contatoEmail: "contato@notacerta.com.br", // placeholder de demonstração
 } as const;
 
 export const NAV_LINKS = [

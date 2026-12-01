@@ -89,7 +89,6 @@ export function salvarIntencaoEmail(
     interesseFundador: interesseFundador || Boolean(existente?.interesseFundador),
   };
   gravar(CHAVES.email, registro);
-  // TODO(claudia): enviar a intenção para um backend/lista (ex.: rota /api/leads → planilha ou CRM).
 }
 
 export function emailValido(email: string): boolean {

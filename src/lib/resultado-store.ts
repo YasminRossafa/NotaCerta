@@ -46,9 +46,3 @@ export function limparResultado(): void {
     /* ignorar */
   }
 }
-
-// TODO(claudia): histórico/progresso (plano pago) — trocar este store por persistência em banco.
-export interface HistoricoRepositorio {
-  listar(): Promise<ResultadoSalvo[]>;
-  salvar(r: ResultadoSalvo): Promise<void>;
-}
