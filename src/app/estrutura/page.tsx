@@ -34,7 +34,7 @@ const INTRO: Elemento[] = [
 const D1: Elemento[] = [
   {
     rotulo: "Conectivo",
-    texto: "Abre com “Primeiramente” ou “Em primeiro lugar”. Um só, só neste parágrafo.",
+    texto: "Abre com “Primeiramente” ou “Em primeiro lugar”.",
   },
   {
     rotulo: "Problemática",
@@ -58,7 +58,7 @@ const D1: Elemento[] = [
 const D2: Elemento[] = [
   {
     rotulo: "Conectivo",
-    texto: "Abre com “Em segundo lugar” ou “Ademais”. Um só, só neste parágrafo.",
+    texto: "Abre com “Em segundo lugar” ou “Ademais”.",
   },
   {
     rotulo: "Problemática",
