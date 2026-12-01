@@ -80,9 +80,23 @@ const paragrafo: Schema = {
       description:
         "Versão melhorada do parágrafo seguindo o método; null se não houver o que reescrever.",
     },
+    repertorioUsadoId: {
+      type: Type.STRING,
+      nullable: true,
+      description:
+        "id de um candidato da shortlist (mensagem do usuário) citado na reescrita; null se nenhum.",
+    },
     checklistModelo: { type: Type.ARRAY, items: itemChecklist },
   },
-  required: ["tipo", "textoOriginal", "status", "apontamentos", "reescrita", "checklistModelo"],
+  required: [
+    "tipo",
+    "textoOriginal",
+    "status",
+    "apontamentos",
+    "reescrita",
+    "repertorioUsadoId",
+    "checklistModelo",
+  ],
 };
 
 export const correcaoModeloResponseSchema: Schema = {
@@ -147,4 +161,21 @@ export const correcaoModeloResponseSchema: Schema = {
     "repertorioSugestoes",
     "resumoProfessor",
   ],
+};
+
+/** Equivalente ao `ReescritaUnicaModeloSchema` de `lib/schema.ts` — repair de 1 parágrafo. */
+export const reescritaUnicaResponseSchema: Schema = {
+  type: Type.OBJECT,
+  properties: {
+    reescrita: {
+      type: Type.STRING,
+      description: "Parágrafo completo reescrito, sem placeholders.",
+    },
+    repertorioUsadoId: {
+      type: Type.STRING,
+      nullable: true,
+      description: "id do candidato da shortlist usado na reescrita; null se nenhum.",
+    },
+  },
+  required: ["reescrita", "repertorioUsadoId"],
 };

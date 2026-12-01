@@ -51,6 +51,12 @@ const ParagrafoModelo = z.object({
     .describe(
       "Versão melhorada do parágrafo seguindo o método; null se não houver o que reescrever.",
     ),
+  repertorioUsadoId: z
+    .string()
+    .nullable()
+    .describe(
+      "id de um candidato da shortlist (mensagem do usuário) citado na reescrita; null se a reescrita não inseriu nenhum repertório novo.",
+    ),
   checklistModelo: z.array(ItemChecklistModelo),
 });
 
@@ -86,6 +92,16 @@ export const CorrecaoModeloSchema = z.object({
 
 export type CorrecaoModelo = z.infer<typeof CorrecaoModeloSchema>;
 
+/** Saída do passo de reparo de UMA reescrita (spec: placeholder/repertório inválido → 1 retry). */
+export const ReescritaUnicaModeloSchema = z.object({
+  reescrita: z.string().describe("Parágrafo completo reescrito, sem placeholders."),
+  repertorioUsadoId: z
+    .string()
+    .nullable()
+    .describe("id do candidato da shortlist usado na reescrita; null se nenhum."),
+});
+export type ReescritaUnicaModelo = z.infer<typeof ReescritaUnicaModeloSchema>;
+
 /* ----------------------------- schema estrito ----------------------------- */
 
 const NotaCompetencia = z
@@ -113,6 +129,9 @@ export const ParagrafoSchema = z.object({
   status: z.enum(STATUS_PARAGRAFO),
   apontamentos: z.array(ApontamentoSchema),
   reescrita: z.string().nullable(),
+  repertorioUsadoId: z.string().nullable().default(null),
+  /** true só quando o servidor descartou uma reescrita que não passou na validação (2x). */
+  reescritaIndisponivel: z.boolean().default(false),
   checklistModelo: z.array(
     z.object({
       item: z.string().min(1),
