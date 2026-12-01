@@ -13,13 +13,15 @@ export function CabecalhoResumo({
   correcao,
   aoAbrirRedacaoCompleta,
   aoExportar,
+  exportando,
 }: {
   correcao: Correcao;
   aoAbrirRedacaoCompleta: () => void;
   aoExportar: () => void;
+  exportando?: boolean;
 }) {
   return (
-    <div className="border-borda/60 bg-superficie/90 py-4 backdrop-blur-xl lg:sticky lg:top-[72px] lg:z-30 lg:border-b print:static print:border-0 print:bg-superficie print:py-0">
+    <div className="border-borda/60 bg-superficie/90 print:bg-superficie py-4 backdrop-blur-xl lg:sticky lg:top-[72px] lg:z-30 lg:border-b print:static print:border-0 print:py-0">
       <div className="container-nc flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex min-w-0 items-center gap-4">
           <AnelDeNota nota={correcao.notaTotal} tamanho="sm" />
@@ -32,7 +34,7 @@ export function CabecalhoResumo({
               </p>
             )}
             {!correcao.completa && (
-              <p className="text-xs font-semibold text-ambar-texto">
+              <p className="text-ambar-texto text-xs font-semibold">
                 Redação incompleta — nota não estimada
               </p>
             )}
@@ -72,9 +74,9 @@ export function CabecalhoResumo({
             <span className="hidden sm:inline">Ver redação completa</span>
             <span className="sm:hidden">Redação completa</span>
           </Botao>
-          <Botao variante="secundario" tamanho="sm" onClick={aoExportar}>
+          <Botao variante="secundario" tamanho="sm" onClick={aoExportar} disabled={exportando}>
             <IconeImpressora width={16} height={16} />
-            Exportar PDF
+            {exportando ? "Gerando…" : "Exportar PDF"}
           </Botao>
         </div>
       </div>
