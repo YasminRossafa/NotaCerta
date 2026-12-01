@@ -4,6 +4,7 @@ import { CapturaEmail } from "@/components/freemium/CapturaEmail";
 import { Botao } from "@/components/ui/Botao";
 import { IconeCheck } from "@/components/ui/Icones";
 import { Modal } from "@/components/ui/Modal";
+import { PRECO_FUNDADOR_FORMATADO } from "@/lib/freemium";
 
 export type MotivoUpgrade = "limite" | "recurso";
 
@@ -58,7 +59,7 @@ export function ModalUpgrade({
         <CapturaEmail
           origem={motivo}
           titulo="Entrar na lista do Plano Fundador"
-          texto="Sem cobrança agora. Avisamos quando abrir, com preço de fundador."
+          texto={`Sem cobrança agora. O Plano Fundador custa ${PRECO_FUNDADOR_FORMATADO} quando abrir.`}
           rotuloBotao="Quero ser Fundador"
           interesseFundador
           compacto

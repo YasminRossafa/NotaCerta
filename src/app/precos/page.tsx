@@ -4,6 +4,7 @@ import { Botao } from "@/components/ui/Botao";
 import { AvisoNotaEstimada } from "@/components/ui/Aviso";
 import { IconeCheck, IconeX } from "@/components/ui/Icones";
 import { cn } from "@/lib/cn";
+import { PRECO_FUNDADOR_FORMATADO } from "@/lib/freemium";
 
 export const metadata: Metadata = {
   title: "Planos: grátis e Plano Fundador",
@@ -120,7 +121,7 @@ export default function PaginaPrecos() {
             Para quem treina várias redações por semana.
           </p>
           <p className="mt-5 text-4xl font-extrabold tracking-[-0.04em] text-white">
-            Em breve
+            {PRECO_FUNDADOR_FORMATADO}
             <span className="mt-1 block text-base font-normal tracking-normal text-[#C9D4F2]">
               preço de fundador para a lista
             </span>
@@ -161,10 +162,10 @@ export default function PaginaPrecos() {
                   Recurso
                 </th>
                 <th scope="col" className="px-4 py-3">
-                  Grátis
+                  Grátis — R$ 0
                 </th>
                 <th scope="col" className="px-4 py-3">
-                  Fundador
+                  Fundador — {PRECO_FUNDADOR_FORMATADO}
                 </th>
               </tr>
             </thead>

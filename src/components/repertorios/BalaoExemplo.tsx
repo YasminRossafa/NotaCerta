@@ -18,6 +18,7 @@ import { Botao } from "@/components/ui/Botao";
 import { IconeCadeado } from "@/components/ui/Icones";
 import { cn } from "@/lib/cn";
 import { useFundador } from "@/lib/fundador-context";
+import { PRECO_FUNDADOR_FORMATADO } from "@/lib/freemium";
 import { ROTULO_EXEMPLO, type ExemploDeUso, type RepertorioPublico } from "@/lib/repertorios";
 
 const LARGURA = 400;
@@ -475,7 +476,7 @@ function ConteudoBloqueado() {
           destacada.
         </p>
         <Botao href="/precos#plano-fundador" tamanho="sm" className="mt-1">
-          Conhecer o Plano Fundador
+          Desbloqueie com o Plano Fundador por {PRECO_FUNDADOR_FORMATADO}
         </Botao>
       </div>
     </>
