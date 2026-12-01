@@ -20,13 +20,15 @@ import { cn } from "@/lib/cn";
 import { useFundador } from "@/lib/fundador-context";
 import { ROTULO_EXEMPLO, type ExemploDeUso, type RepertorioPublico } from "@/lib/repertorios";
 
-const LARGURA = 380;
+const LARGURA = 400;
 /** Respiro mínimo entre o balão e a borda da janela. */
 const GUTTER = 16;
 /** O cabeçalho é uma pílula fixa: o balão não pode subir atrás dele. */
 const TOPO_SEGURO = 84;
-/** Distância entre o cartão e o balão (onde cabe a flecha). */
+/** Distância entre o cartão e o balão (onde cabe o rabo). */
 const FOLGA = 10;
+/** Abaixo disso não há espaço lateral confortável: o balão abre embaixo do cartão. */
+const LARGURA_MOBILE = 768;
 /** Precisa casar com a duração da transição de saída do painel. */
 const SAIDA_MS = 150;
 const ATRASO_FECHAR_MS = 120;
@@ -295,9 +297,11 @@ function Balao({
   const [entrou, setEntrou] = useState(false);
 
   /**
-   * Posição escrita direto no elemento (não em estado): o balão é `fixed`, vira
-   * para cima quando não cabe embaixo e é preso às bordas da janela. Reposicionar
-   * no scroll sem re-renderizar mantém o acervo inteiro fluido.
+   * Posição escrita direto no elemento (não em estado): o balão é `fixed` e
+   * fica preso às bordas da janela. Prefere abrir ao LADO do cartão (direita,
+   * ou esquerda se não couber); só cai para embaixo em telas estreitas
+   * (< 768px) ou se nenhum dos lados tiver espaço. Reposicionar no scroll sem
+   * re-renderizar mantém o acervo inteiro fluido.
    */
   useLayoutEffect(() => {
     const painel = painelRef.current;
@@ -307,22 +311,44 @@ function Balao({
       const r = ancora.getBoundingClientRect();
       const { offsetWidth: w, offsetHeight: h } = painel;
       const { innerWidth: vw, innerHeight: vh } = window;
-      const espacoAbaixo = vh - r.bottom - FOLGA - GUTTER;
-      const espacoAcima = r.top - FOLGA - TOPO_SEGURO;
-      const acima = espacoAbaixo < h && espacoAcima > espacoAbaixo;
-      const top = acima
-        ? Math.max(TOPO_SEGURO, r.top - h - FOLGA)
-        : Math.min(r.bottom + FOLGA, Math.max(TOPO_SEGURO, vh - h - GUTTER));
-      const left = Math.min(
-        Math.max(r.left + r.width / 2 - w / 2, GUTTER),
-        Math.max(GUTTER, vw - w - GUTTER),
-      );
-      const flecha = Math.min(Math.max(r.left + r.width / 2 - left, 20), Math.max(20, w - 20));
+
+      const mobile = vw < LARGURA_MOBILE;
+      const espacoDireita = vw - r.right - FOLGA - GUTTER;
+      const espacoEsquerda = r.left - FOLGA - GUTTER;
+
+      let lado: "direita" | "esquerda" | "cima" | "baixo";
+      if (!mobile && espacoDireita >= w) lado = "direita";
+      else if (!mobile && espacoEsquerda >= w) lado = "esquerda";
+      else {
+        const espacoAbaixo = vh - r.bottom - FOLGA - GUTTER;
+        const espacoAcima = r.top - FOLGA - TOPO_SEGURO;
+        lado = espacoAbaixo < h && espacoAcima > espacoAbaixo ? "cima" : "baixo";
+      }
+
+      let top: number;
+      let left: number;
+      let cauda: number;
+
+      if (lado === "direita" || lado === "esquerda") {
+        top = Math.min(Math.max(r.top, TOPO_SEGURO), Math.max(TOPO_SEGURO, vh - h - GUTTER));
+        left = lado === "direita" ? r.right + FOLGA : r.left - FOLGA - w;
+        cauda = Math.min(Math.max(r.top + r.height / 2 - top, 20), Math.max(20, h - 20));
+      } else {
+        left = Math.min(
+          Math.max(r.left + r.width / 2 - w / 2, GUTTER),
+          Math.max(GUTTER, vw - w - GUTTER),
+        );
+        top =
+          lado === "cima"
+            ? Math.max(TOPO_SEGURO, r.top - h - FOLGA)
+            : Math.min(r.bottom + FOLGA, Math.max(TOPO_SEGURO, vh - h - GUTTER));
+        cauda = Math.min(Math.max(r.left + r.width / 2 - left, 20), Math.max(20, w - 20));
+      }
 
       painel.style.top = `${Math.round(top)}px`;
       painel.style.left = `${Math.round(left)}px`;
-      painel.style.setProperty("--flecha", `${Math.round(flecha)}px`);
-      painel.toggleAttribute("data-acima", acima);
+      painel.style.setProperty("--cauda", `${Math.round(cauda)}px`);
+      painel.setAttribute("data-lado", lado);
     };
 
     posicionar();
@@ -347,24 +373,39 @@ function Balao({
       onPointerEnter={aoEntrar}
       onPointerLeave={aoSair}
       onKeyDown={aoTeclar}
-      style={{ width: `min(${LARGURA}px, calc(100vw - ${GUTTER * 2}px))` }}
+      style={{
+        width: `min(${LARGURA}px, calc(100vw - ${GUTTER * 2}px))`,
+        borderRadius: "30px",
+      }}
       className={cn(
         "card group fixed top-0 left-0 z-40 p-4 shadow-[var(--shadow-2)]",
-        "origin-top transition-[opacity,transform] duration-150 ease-out data-[acima]:origin-bottom",
+        "origin-top transition-[opacity,transform] duration-150 ease-out",
+        "data-[lado=cima]:origin-bottom data-[lado=direita]:origin-left data-[lado=esquerda]:origin-right",
         "motion-reduce:transition-none",
         interativo && mostrando ? "pointer-events-auto" : "pointer-events-none",
         mostrando ? "scale-100 opacity-100" : "scale-[0.97] opacity-0",
       )}
     >
       {children}
+      {/* Rabo em formato de balão de pensamento: duas bolhas, não uma flecha. */}
       <span
         aria-hidden="true"
         className={cn(
-          "bg-superficie border-borda absolute left-[var(--flecha,50%)] h-3 w-3 -translate-x-1/2 rotate-45",
-          "-top-1.5 border-t border-l",
-          "group-data-[acima]:top-auto group-data-[acima]:-bottom-1.5",
-          "group-data-[acima]:border-t-0 group-data-[acima]:border-l-0",
-          "group-data-[acima]:border-r group-data-[acima]:border-b",
+          "bg-superficie border-borda absolute h-3.5 w-3.5 rounded-full border",
+          "group-data-[lado=direita]:top-[var(--cauda,50%)] group-data-[lado=direita]:-left-2 group-data-[lado=direita]:-translate-y-1/2",
+          "group-data-[lado=esquerda]:top-[var(--cauda,50%)] group-data-[lado=esquerda]:-right-2 group-data-[lado=esquerda]:-translate-y-1/2",
+          "group-data-[lado=baixo]:left-[var(--cauda,50%)] group-data-[lado=baixo]:-top-2 group-data-[lado=baixo]:-translate-x-1/2",
+          "group-data-[lado=cima]:left-[var(--cauda,50%)] group-data-[lado=cima]:-bottom-2 group-data-[lado=cima]:-translate-x-1/2",
+        )}
+      />
+      <span
+        aria-hidden="true"
+        className={cn(
+          "bg-superficie border-borda absolute h-2 w-2 rounded-full border",
+          "group-data-[lado=direita]:-left-5 group-data-[lado=direita]:top-[var(--cauda,50%)] group-data-[lado=direita]:translate-y-[calc(-50%+10px)]",
+          "group-data-[lado=esquerda]:-right-5 group-data-[lado=esquerda]:top-[var(--cauda,50%)] group-data-[lado=esquerda]:translate-y-[calc(-50%+10px)]",
+          "group-data-[lado=baixo]:-top-5 group-data-[lado=baixo]:left-[var(--cauda,50%)] group-data-[lado=baixo]:translate-x-[calc(-50%-10px)]",
+          "group-data-[lado=cima]:-bottom-5 group-data-[lado=cima]:left-[var(--cauda,50%)] group-data-[lado=cima]:translate-x-[calc(-50%-10px)]",
         )}
       />
     </div>,
@@ -387,7 +428,7 @@ function ConteudoExemplo({ exemplo }: { exemplo: ExemploDeUso }) {
       </p>
       <p className="text-navy mt-2.5 text-sm leading-relaxed">
         {antes}
-        {corte >= 0 && <mark className="marca-fixa text-inherit">{exemplo.destaque}</mark>}
+        {corte >= 0 && <span className="text-azul font-semibold">{exemplo.destaque}</span>}
         {depois}
       </p>
       <p className="text-slate border-borda mt-3 border-t pt-2 text-[11px] leading-snug">
