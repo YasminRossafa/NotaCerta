@@ -29,7 +29,7 @@ export function Cabecalho() {
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 py-3.5">
+    <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 py-3.5 print:hidden">
       <div className="w-full max-w-[1120px]">
         <nav
           aria-label="Principal"
