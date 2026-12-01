@@ -466,11 +466,11 @@ function ConteudoBloqueado() {
           />
         ))}
       </div>
-      <div className="mt-3.5 flex flex-col items-center gap-2 text-center">
+      <div className="mt-3.5 flex flex-col items-center gap-2">
         <span className="bg-ambar-claro text-ambar-texto flex h-9 w-9 items-center justify-center rounded-full">
           <IconeCadeado width={18} height={18} />
         </span>
-        <p className="text-navy text-sm font-bold">Exclusivo do Plano Fundador</p>
+        <p className="text-navy text-center text-sm font-bold">Exclusivo do Plano Fundador</p>
         <p className="text-slate text-xs leading-snug">
           Veja como citar este repertório em um parágrafo de exemplo, com a frase da citação
           destacada.

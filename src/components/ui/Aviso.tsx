@@ -34,7 +34,7 @@ export function Aviso({
       )}
     >
       {titulo && <p className="mb-0.5 font-semibold">{titulo}</p>}
-      <div>{children}</div>
+      <div className="texto-corrido">{children}</div>
     </div>
   );
 }

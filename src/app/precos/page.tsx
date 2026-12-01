@@ -5,6 +5,13 @@ import { AvisoNotaEstimada } from "@/components/ui/Aviso";
 import { IconeCheck, IconeX } from "@/components/ui/Icones";
 import { cn } from "@/lib/cn";
 import { PRECO_FUNDADOR_FORMATADO } from "@/lib/freemium";
+import {
+  PLANO_FUNDADOR_BENEFICIOS,
+  PLANO_FUNDADOR_NOME,
+  PLANO_GRATIS_BENEFICIOS,
+  PLANO_GRATIS_NOME,
+  PLANO_GRATIS_PRECO,
+} from "@/lib/planos";
 
 export const metadata: Metadata = {
   title: "Planos: grátis e Plano Fundador",
@@ -62,8 +69,8 @@ function Celula({ valor }: { valor: boolean | string }) {
 export default function PaginaPrecos() {
   return (
     <div className="container-nc py-10 md:py-14">
-      <header className="mx-auto max-w-2xl text-center">
-        <h1 className="text-navy text-3xl font-semibold sm:text-4xl">
+      <header className="mx-auto max-w-2xl">
+        <h1 className="text-navy text-center text-3xl font-semibold sm:text-4xl">
           O grátis entrega valor de verdade. O Fundador tira o limite.
         </h1>
         <p className="text-slate mt-3">
@@ -79,20 +86,15 @@ export default function PaginaPrecos() {
           aria-labelledby="plano-gratis"
         >
           <h2 id="plano-gratis" className="text-navy text-2xl font-semibold">
-            Grátis
+            {PLANO_GRATIS_NOME}
           </h2>
           <p className="text-slate mt-1 text-sm">Para conhecer o método e corrigir todo mês.</p>
           <p className="text-navy mt-5 text-4xl font-semibold">
-            R$ 0<span className="text-slate text-base font-normal tracking-normal"> / sempre</span>
+            {PLANO_GRATIS_PRECO}
+            <span className="text-slate text-base font-normal tracking-normal"> / sempre</span>
           </p>
           <ul className="text-navy mt-6 flex-1 space-y-2.5 text-sm">
-            {[
-              "2 correções completas por mês",
-              "Nota estimada e 5 competências",
-              "Apontamentos com motivo em todos os parágrafos",
-              "1 reescrita (parágrafo mais crítico)",
-              "Resumo do professor",
-            ].map((t) => (
+            {PLANO_GRATIS_BENEFICIOS.map((t) => (
               <li key={t} className="flex items-start gap-2.5">
                 <span className="bg-verde-claro text-verde-texto mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full">
                   <IconeCheck width={13} height={13} strokeWidth={3} />
@@ -115,7 +117,7 @@ export default function PaginaPrecos() {
             Vagas limitadas
           </span>
           <h2 id="plano-fundador" className="text-2xl text-white">
-            Plano Fundador
+            {PLANO_FUNDADOR_NOME}
           </h2>
           <p className="mt-1 text-sm text-[#C9D4F2]">
             Para quem treina várias redações por semana.
@@ -127,14 +129,7 @@ export default function PaginaPrecos() {
             </span>
           </p>
           <ul className="mt-6 flex-1 space-y-2.5 text-sm text-[#C9D4F2]">
-            {[
-              "Correções ilimitadas",
-              "Todas as reescritas, parágrafo por parágrafo",
-              "Repertório completo para cada tema",
-              "Veja como citar cada repertório em um parágrafo de exemplo",
-              "Histórico e progresso entre correções",
-              "Exportar a correção em PDF",
-            ].map((t) => (
+            {PLANO_FUNDADOR_BENEFICIOS.map((t) => (
               <li key={t} className="flex items-start gap-2.5">
                 <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/10 text-[#4ADE80]">
                   <IconeCheck width={13} height={13} strokeWidth={3} />
@@ -162,10 +157,10 @@ export default function PaginaPrecos() {
                   Recurso
                 </th>
                 <th scope="col" className="px-4 py-3">
-                  Grátis — R$ 0
+                  {PLANO_GRATIS_NOME} — {PLANO_GRATIS_PRECO}
                 </th>
                 <th scope="col" className="px-4 py-3">
-                  Fundador — {PRECO_FUNDADOR_FORMATADO}
+                  {PLANO_FUNDADOR_NOME} — {PRECO_FUNDADOR_FORMATADO}
                 </th>
               </tr>
             </thead>

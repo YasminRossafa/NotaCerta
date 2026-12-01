@@ -1,11 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FormularioCorrigir } from "@/components/corrigir/FormularioCorrigir";
+import { CartaoFundadorPrecos } from "@/components/freemium/CartaoFundadorPrecos";
 import { DemoCorrecao } from "@/components/home/DemoCorrecao";
 import { PalcoFlutuante } from "@/components/home/PalcoFlutuante";
 import { Revelar } from "@/components/motion/Revelar";
 import { Botao } from "@/components/ui/Botao";
 import { IconeCheck } from "@/components/ui/Icones";
+import {
+  PLANO_FUNDADOR_BENEFICIOS,
+  PLANO_FUNDADOR_NOME,
+  PLANO_FUNDADOR_PRECO,
+  PLANO_GRATIS_BENEFICIOS,
+  PLANO_GRATIS_NOME,
+  PLANO_GRATIS_PRECO,
+} from "@/lib/planos";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -27,9 +36,6 @@ const PASSOS = [
   { n: "2", titulo: "Receba", texto: "Nota por competência e apontamentos explicados." },
   { n: "3", titulo: "Reescreva", texto: "Veja cada parágrafo ajustado ao modelo." },
 ];
-
-const PLANO_GRATIS = ["2 correções por mês", "Nota e apontamentos", "1 reescrita"];
-const PLANO_FUNDADOR = ["Correções ilimitadas", "Todas as reescritas", "Repertórios e evolução"];
 
 export default function PaginaInicial() {
   return (
@@ -134,12 +140,12 @@ export default function PaginaInicial() {
 
           <div className="mt-8 grid max-w-[860px] gap-6 sm:grid-cols-2">
             <Revelar className="bg-superficie border-borda card-elevavel rounded-3xl border p-7 shadow-[var(--shadow-1)]">
-              <h3 className="text-navy text-[22px]">Grátis</h3>
+              <h3 className="text-navy text-[22px]">{PLANO_GRATIS_NOME}</h3>
               <p className="text-navy mt-1.5 text-[34px] font-extrabold tracking-[-0.04em]">
-                R$ 0
+                {PLANO_GRATIS_PRECO}
               </p>
               <ul className="text-slate mt-4 grid gap-2 text-[15px]">
-                {PLANO_GRATIS.map((t) => (
+                {PLANO_GRATIS_BENEFICIOS.map((t) => (
                   <ItemPlano key={t}>{t}</ItemPlano>
                 ))}
               </ul>
@@ -152,20 +158,20 @@ export default function PaginaInicial() {
               atraso={90}
               className="bg-navy-fixo sobre-navy rounded-3xl p-7 shadow-[var(--shadow-3)] transition-transform duration-300 sm:-translate-y-2.5 sm:hover:-translate-y-4 motion-reduce:transform-none dark:shadow-[var(--nc-brilho-tool)] dark:ring-1 dark:ring-white/10"
             >
-              <h3 className="text-[22px] text-white">Plano Fundador</h3>
+              <h3 className="text-[22px] text-white">{PLANO_FUNDADOR_NOME}</h3>
               <p className="mt-1.5 text-[34px] font-extrabold tracking-[-0.04em] text-white">
-                Em breve
+                {PLANO_FUNDADOR_PRECO}
               </p>
               <ul className="mt-4 grid gap-2 text-[15px] text-[#C9D4F2]">
-                {PLANO_FUNDADOR.map((t) => (
+                {PLANO_FUNDADOR_BENEFICIOS.map((t) => (
                   <ItemPlano key={t} escuro>
                     {t}
                   </ItemPlano>
                 ))}
               </ul>
-              <Botao href="/precos" className="mt-6">
-                Quero acesso
-              </Botao>
+              <div className="mt-6">
+                <CartaoFundadorPrecos />
+              </div>
             </Revelar>
           </div>
         </div>

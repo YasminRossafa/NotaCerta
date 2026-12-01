@@ -25,7 +25,7 @@ export function Bloqueado({
       <div className="nc-borrado" aria-hidden="true">
         {children}
       </div>
-      <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-superficie/70 p-4 text-center">
+      <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-superficie/70 p-4">
         <span className="text-azul-escuro flex h-10 w-10 items-center justify-center rounded-full bg-superficie shadow">
           <IconeCadeado />
         </span>
