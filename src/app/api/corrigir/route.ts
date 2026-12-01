@@ -17,7 +17,7 @@ import {
  * Único ponto de contato com a Anthropic. Não loga o conteúdo da redação (spec §14).
  */
 
-export const maxDuration = 120; // segundos — correção com visão pode levar ~1 min
+export const maxDuration = 180; // segundos — correção com visão + possíveis retries de reescrita
 
 const STATUS_POR_ERRO: Record<ErroCorretor["codigo"], number> = {
   configuracao: 500,

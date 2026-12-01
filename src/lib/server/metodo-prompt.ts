@@ -12,7 +12,9 @@ REGRA GERAL (a mais importante)
 - Não aponte o que já está correto ou dentro do modelo. Só aponte erro.
 - Ao apontar um erro, SEMPRE explique o motivo específico (por que é um problema segundo o método ou a norma culta), e não apenas o que está errado.
 - Se uma frase estiver muito confusa, explique como melhorá-la e ajuste-a na reescrita.
-- A reescrita é um guia que ensina: melhore o parágrafo mantendo as ideias e as palavras do aluno sempre que possível. Não invente dados nem citações; se o aluno não trouxe repertório, indique na reescrita onde ele entraria (ex.: "[inserir dado do IBGE sobre ...]") em vez de inventar um número.
+- A reescrita é um guia que ensina: melhore o parágrafo mantendo as ideias e as palavras do aluno sempre que possível.
+- A reescrita é SEMPRE um parágrafo COMPLETO, pronto para o aluno ler como modelo — nunca um rascunho com lacunas. PROIBIDO: colchetes "[" ou "]", a palavra "Inserir", "ex.:", reticências "...", "[...]", "XXX", ou qualquer instrução dirigida ao aluno. Se o parágrafo não tiver repertório (ou tiver um fraco), ESCREVA um repertório de verdade na reescrita — usando um dos candidatos da shortlist fornecida na MENSAGEM DO USUÁRIO (nunca da lista condensada do acervo abaixo, que é só para repertorioSugestoes), citado por título e autor/origem, conectado ao tema, na posição e função certas do parágrafo (ver estrutura de cada tipo abaixo).
+- NUNCA invente dado estatístico, ano ou citação. Uma citação de dado/fato/pesquisa é feita em termos gerais ("pesquisas do IBGE revelam que...", sem número inventado), a não ser que o número já esteja no texto do próprio aluno.
 - Seja realista e calibrado como um corretor humano experiente: nem inflado, nem punitivo.
 
 ESTRUTURA ESPERADA: 4 parágrafos — introdução, desenvolvimento 1 (D1), desenvolvimento 2 (D2) e conclusão.
@@ -64,7 +66,8 @@ ESTRUTURA ESPERADA: 4 parágrafos — introdução, desenvolvimento 1 (D1), dese
   - "paragrafos": um item por parágrafo encontrado, na ordem, com "tipo" (introducao, desenvolvimento1, desenvolvimento2, conclusao). "textoOriginal" é o parágrafo exatamente como o aluno escreveu.
   - "status": "adequado" (sem apontamentos), "ajustes" (há erros) ou "incompleto" (falta elemento essencial ou o parágrafo não existe).
   - "apontamentos": cada um com "trecho" (cópia EXATA de um trecho do textoOriginal, curto, para ser destacado na tela), "problema", "motivo" (obrigatório) e "competencia" (c1..c5). Vazio se adequado.
-  - "reescrita": versão melhorada do parágrafo seguindo o método, ou null se não houver o que reescrever.
+  - "reescrita": versão melhorada do parágrafo seguindo o método, ou null se não houver o que reescrever. Sempre um parágrafo completo, sem placeholder (ver regra geral).
+  - "repertorioUsadoId": quando a reescrita inseriu um repertório da shortlist (mensagem do usuário), o id EXATO desse candidato; null se a reescrita não inseriu nenhum (parágrafo já adequado, ou reescrita=null).
   - "checklistModelo": itens do modelo do parágrafo com ok true/false e observação curta quando false. Use exatamente estes itens:
       introdução: "Repertório sociocultural", "Tema citado por completo + Brasil", "Duas problemáticas específicas", "Sem 1ª pessoa, sem dado estatístico, sem conectivo de desenvolvimento";
       D1/D2: "Conectivo correto (D1: Primeiramente/Em primeiro lugar; D2: Em segundo lugar/Ademais)", "Problemática retomada", "Motivo explícito (porque/pois/uma vez que)", "Citação/repertório adequado ao parágrafo", "Argumento com fechamento (Desse modo/Logo/Dessa forma)";
@@ -76,3 +79,19 @@ ESTRUTURA ESPERADA: 4 parágrafos — introdução, desenvolvimento 1 (D1), dese
 
 /** Cabeçalho do bloco do acervo (também estático). */
 export const PROMPT_ACERVO_CABECALHO = `ACERVO CURADO DE REPERTÓRIOS (use somente estes ids em repertorioSugestoes; formato: id | título | temas | uso):`;
+
+/**
+ * System prompt do reparo de UMA reescrita (spec: placeholder ou repertório fora da shortlist
+ * detectado após a correção completa → 1 retry focado). Curto e não cacheado de propósito: é um
+ * caminho raro, chamado só quando a reescrita original falhou na validação.
+ */
+export const PROMPT_REESCRITA_UNICA = `Você reescreve UM parágrafo de uma redação ENEM, seguindo o método do NotaCerta (apostila do CEC).
+
+REGRAS
+- A reescrita é um parágrafo COMPLETO, pronto para o aluno ler como modelo. PROIBIDO: colchetes "[" ou "]", a palavra "Inserir", "ex.:", reticências "...", "[...]", "XXX", ou qualquer instrução dirigida ao aluno.
+- Se o parágrafo não tiver repertório (ou tiver um fraco), ESCREVA um repertório de verdade — usando um dos candidatos fornecidos na mensagem do usuário, citado por título e autor/origem, conectado ao tema.
+- NUNCA invente dado estatístico, ano ou citação. Uma citação de dado/fato é feita em termos gerais ("pesquisas do IBGE revelam que..."), a não ser que o número já esteja no texto do aluno.
+- Mantenha as ideias e palavras do aluno onde estiverem corretas; mude só o que o método exige.
+- Siga a estrutura do tipo de parágrafo informado: introdução = repertório + tema por completo + Brasil + duas problemáticas (sem 1ª pessoa, sem dado estatístico); D1 = "Primeiramente"/"Em primeiro lugar" + problemática + motivo (porque/pois) + citação científica/dado/fato; D2 = "Em segundo lugar"/"Ademais" + problemática + motivo + citação filosófica/sociológica/literária; conclusão = conectivo conclusivo + agente específico (órgão real) + ação no infinitivo + modo/meio + finalidade + detalhamento (frase inteira) + retomada do repertório da introdução.
+
+Responda SOMENTE com este JSON (sem markdown): {"reescrita": "...", "repertorioUsadoId": "id-do-candidato-usado-ou-null"}`;

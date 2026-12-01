@@ -6,9 +6,10 @@ import {
   logDebugAi,
   type AiProvider,
   type EntradaProvider,
+  type EntradaReescritaUnica,
   type EntradaTranscricao,
 } from "@/lib/ai/provider";
-import { correcaoModeloResponseSchema } from "@/lib/ai/gemini-schema";
+import { correcaoModeloResponseSchema, reescritaUnicaResponseSchema } from "@/lib/ai/gemini-schema";
 
 /**
  * Teto generoso de tokens de saída (defesa em profundidade contra truncamento — spec Step 1.4).
@@ -18,6 +19,7 @@ import { correcaoModeloResponseSchema } from "@/lib/ai/gemini-schema";
  */
 const MAX_OUTPUT_TOKENS_CORRECAO = 8192;
 const MAX_OUTPUT_TOKENS_TRANSCRICAO = 4096;
+const MAX_OUTPUT_TOKENS_REESCRITA_UNICA = 1024;
 
 const INSTRUCAO_TRANSCRICAO = `Transcreva fielmente o texto manuscrito da imagem anexada (uma redação escolar).
 - NÃO corrija ortografia, gramática ou pontuação: copie exatamente como está escrito, erros inclusive.
@@ -73,6 +75,36 @@ export class GeminiProvider implements AiProvider {
         comImagem: Boolean(imageBase64),
         bodyLength: userContent.length,
         mimeType: imageMime,
+      });
+    } catch (e) {
+      throw traduzirErro(e);
+    }
+  }
+
+  async reescreverParagrafo({ systemPrompt, userContent }: EntradaReescritaUnica): Promise<string> {
+    const modelo = process.env.GEMINI_MODEL;
+    if (!modelo) {
+      throw new ErroProvider("configuracao", "GEMINI_MODEL não configurado no servidor.");
+    }
+    const client = this.obterCliente();
+
+    try {
+      const resposta = await client.models.generateContent({
+        model: modelo,
+        contents: [{ role: "user", parts: [{ text: userContent }] }],
+        config: {
+          systemInstruction: systemPrompt,
+          temperature: 0.2,
+          responseMimeType: "application/json",
+          responseSchema: reescritaUnicaResponseSchema,
+          maxOutputTokens: MAX_OUTPUT_TOKENS_REESCRITA_UNICA,
+        },
+      });
+
+      return extrairTexto(resposta, {
+        etapa: "reescreverParagrafo",
+        comImagem: false,
+        bodyLength: userContent.length,
       });
     } catch (e) {
       throw traduzirErro(e);

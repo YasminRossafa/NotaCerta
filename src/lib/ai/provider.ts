@@ -22,8 +22,15 @@ export type EntradaTranscricao = {
   imageMime: string;
 };
 
+export type EntradaReescritaUnica = {
+  systemPrompt: string;
+  userContent: string;
+};
+
 export interface AiProvider {
   corrigirRedacao(entrada: EntradaProvider): Promise<string>;
+  /** Reparo de 1 parágrafo (spec: placeholder/repertório inválido na reescrita → 1 retry). */
+  reescreverParagrafo(entrada: EntradaReescritaUnica): Promise<string>;
   /** Transcreve a foto para texto puro (spec: passo 1 do fluxo em duas etapas). */
   transcreverImagem(entrada: EntradaTranscricao): Promise<string>;
 }

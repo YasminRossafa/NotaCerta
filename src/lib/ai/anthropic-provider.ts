@@ -6,6 +6,7 @@ import {
   logDebugAi,
   type AiProvider,
   type EntradaProvider,
+  type EntradaReescritaUnica,
   type EntradaTranscricao,
 } from "@/lib/ai/provider";
 
@@ -13,6 +14,7 @@ import {
 const MODELO_PADRAO = "claude-sonnet-5";
 const MAX_TOKENS = 16000;
 const MAX_TOKENS_TRANSCRICAO = 4096;
+const MAX_TOKENS_REESCRITA_UNICA = 1024;
 
 const INSTRUCAO_TRANSCRICAO = `Transcreva fielmente o texto manuscrito da imagem anexada (uma redação escolar).
 - NÃO corrija ortografia, gramática ou pontuação: copie exatamente como está escrito, erros inclusive.
@@ -70,6 +72,37 @@ export class AnthropicProvider implements AiProvider {
         comImagem: Boolean(imageBase64),
         bodyLength: userContent.length,
         mimeType: imageMime,
+        stopReason: resposta.stop_reason,
+        usage: resposta.usage,
+      });
+
+      if (resposta.stop_reason === "refusal") {
+        throw new ErroProvider("recusado", "O modelo recusou a solicitação.");
+      }
+      const bloco = resposta.content.find((b) => b.type === "text");
+      if (!bloco || bloco.type !== "text" || !bloco.text) {
+        throw new ErroProvider("indisponivel", "O modelo não retornou texto.");
+      }
+      return bloco.text;
+    } catch (e) {
+      throw traduzirErro(e);
+    }
+  }
+
+  async reescreverParagrafo({ systemPrompt, userContent }: EntradaReescritaUnica): Promise<string> {
+    const client = this.obterCliente();
+    const modelo = process.env.ANTHROPIC_MODEL || MODELO_PADRAO;
+
+    try {
+      const resposta = await client.messages.create({
+        model: modelo,
+        max_tokens: MAX_TOKENS_REESCRITA_UNICA,
+        system: systemPrompt,
+        messages: [{ role: "user", content: userContent }],
+      });
+
+      logDebugAi("anthropic.reescreverParagrafo", {
+        bodyLength: userContent.length,
         stopReason: resposta.stop_reason,
         usage: resposta.usage,
       });
